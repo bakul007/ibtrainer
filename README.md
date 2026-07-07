@@ -2,6 +2,8 @@
 
 An interactive, spaced-repetition trainer for investment banking technical interviews — built around M&A, valuation, and accounting fluency. No LBO/PE content by design (that ground is covered elsewhere); this trainer goes deep specifically where most candidates are shallow: accretion/dilution mechanics, purchase price allocation, three-statement flows, and DCF sensitivity.
 
+![Dashboard screenshot](docs/screenshot.png)
+
 **Open it:** download `index.html` and open it in any browser — no server, no build, no install.
 
 ## What's inside
