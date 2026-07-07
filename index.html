@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M&A + Valuation Fluency Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101014; --card:#17171D; --card2:#1D1E26; --line:#2A2B36;
+  --txt:#EDEBE4; --dim:#8F94A6; --acc:#89A9CF; --gold:#D4A94F;
+  --grn:#57C983; --red:#E5695E; --yel:#E8B33C;
+  --disp:'Marcellus',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 var(--sans);padding-bottom:70px;border-top:3px solid var(--gold)}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+header{display:block;border-bottom:3px double var(--line);padding:12px 0 16px;margin-bottom:4px}
+.eyebrow{font:600 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+h1{font:400 30px/1.12 var(--disp);color:var(--txt);letter-spacing:.01em;text-wrap:balance}
+.sub{display:block;color:var(--dim);font-size:12px;letter-spacing:.05em;margin-top:7px}
+nav{display:flex;flex-direction:column;gap:0;margin:10px 0 22px}
+.navrow{display:flex;gap:2px;flex-wrap:wrap;align-items:stretch;border-bottom:1px solid var(--line)}
+.navtag{font:600 9.5px/1 var(--sans);color:var(--dim);text-transform:uppercase;letter-spacing:.18em;align-self:center;margin-right:10px;padding-left:2px}
+nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);padding:9px 10px 8px;border-radius:0;cursor:pointer;font:600 11.5px var(--sans);letter-spacing:.07em;text-transform:uppercase;margin-bottom:-1px}
+nav button:hover{color:var(--txt)}
+nav button.on{background:none;color:var(--gold);border-bottom-color:var(--gold)}
+nav button .b{display:inline-block;min-width:17px;padding:1px 5px;margin-left:5px;border-radius:8px;background:var(--gold);color:#101014;font-size:10px;text-align:center;letter-spacing:0}
+section{display:none}
+section.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 20px 16px;margin-bottom:14px}
+.card h2{font:400 18px/1.25 var(--disp);letter-spacing:.02em;margin-bottom:10px;color:var(--gold)}
+.card h3{font:600 11px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.13em;margin:12px 0 6px;color:var(--acc)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:4px;padding:12px;text-align:center}
+.stat .v{font:700 21px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.stat .l{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.11em;margin-top:3px}
+.bar{height:8px;background:#15161C;border-radius:5px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--grn))}
+.qbox{font-size:17px;font-weight:600;line-height:1.5;margin:8px 0 14px}
+.scen{background:var(--card2);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0;font-size:14.5px}
+.scen b{color:var(--gold)}
+.ans{background:#14151B;border:1px solid var(--line);border-radius:4px;padding:14px;margin:12px 0;font-size:14.5px;display:none}
+.ans.show{display:block;animation:fade .18s ease}
+.ans .step{padding:6px 0;border-bottom:1px dashed #2E2F3C}
+.ans .step:last-child{border-bottom:0}
+.ans .k{color:var(--acc);font-weight:700}
+.ans .num{color:var(--gold);font-weight:700;font-family:var(--mono);font-size:.95em;font-variant-numeric:tabular-nums}
+.tip{background:rgba(212,169,79,.07);border:1px solid rgba(212,169,79,.3);border-radius:4px;padding:9px 12px;margin-top:10px;font-size:13px}
+.tip b{color:var(--gold)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button.act{background:var(--gold);color:#101014;border:0;padding:9px 16px;border-radius:3px;font-weight:700;cursor:pointer;font-size:13px;font-family:var(--sans);letter-spacing:.02em}
+button.act:hover{background:#E0BA66}
+button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);padding:9px 16px;border-radius:3px;font-weight:600;cursor:pointer;font-size:13px;font-family:var(--sans)}
+button.ghost:hover{border-color:var(--acc)}
+button.gA{background:rgba(87,201,131,.15);border:1px solid var(--grn);color:var(--grn)}
+button.gN{background:rgba(232,179,60,.15);border:1px solid var(--yel);color:var(--yel)}
+button.gD{background:rgba(229,105,94,.15);border:1px solid var(--red);color:var(--red)}
+button:disabled{opacity:.4;cursor:default}
+.grade{display:none;gap:8px;margin-top:10px}
+.grade.show{display:flex;flex-wrap:wrap}
+input[type=number],input[type=text]{background:#15161C;border:1px solid var(--line);color:var(--txt);padding:9px 12px;border-radius:3px;font-size:14.5px;width:160px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+input:focus{outline:none;border-color:var(--acc)}
+.ok{color:var(--grn);font-weight:700}
+.bad{color:var(--red);font-weight:700}
+.timer{font:700 24px var(--mono);font-variant-numeric:tabular-nums;color:var(--acc)}
+.timer.low{color:var(--red)}
+.pill{display:inline-block;font:700 10px/1.7 var(--sans);text-transform:uppercase;letter-spacing:.06em;padding:2px 9px;border-radius:10px;margin-right:6px;vertical-align:2px}
+.p-ma{background:rgba(137,169,207,.15);color:var(--acc)}
+.p-val{background:rgba(212,169,79,.15);color:var(--gold)}
+.p-acct{background:rgba(87,201,131,.15);color:var(--grn)}
+.kbd{color:var(--dim);font-size:11.5px;margin-top:8px}
+.kbd b{background:var(--card2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:ui-monospace,monospace}
+.treelist{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+@media(max-width:720px){.treelist{grid-template-columns:1fr}}
+.tree{background:var(--card2);border:1px solid var(--line);border-radius:4px;padding:12px 14px;cursor:pointer}
+.tree:hover{border-color:var(--acc)}
+.tree .t{font-weight:700;font-size:14px}
+.tree .d{color:var(--dim);font-size:12px;margin-top:2px}
+.prog{color:var(--dim);font-size:12.5px;margin-bottom:8px}
+.brg{display:flex;align-items:flex-end;gap:6px;height:120px;margin:12px 0}
+.brg .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.brg .blk{width:100%;border-radius:5px 5px 0 0;min-height:4px}
+.brg .lab{font-size:10.5px;color:var(--dim);text-align:center}
+.brg .vv{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #2E2F3C;font-size:13.5px}
+.mrow:last-child{border-bottom:0}
+.mrow .mb{flex:1;margin:0 12px}
+footer{position:fixed;bottom:0;left:0;right:0;background:rgba(16,16,20,.95);border-top:1px solid var(--line);padding:8px 18px;font:400 10.5px var(--mono);letter-spacing:.03em;color:var(--dim);text-align:center;backdrop-filter:blur(6px)}
+/* ============ PLAYGROUNDS ============ */
+.pg{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+@media(max-width:780px){.pg{grid-template-columns:1fr}}
+.panel{background:var(--card2);border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:12px}
+.panel h3{margin-top:0}
+.sl{margin:9px 0}
+.sl-h{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--dim);margin-bottom:3px}
+.sl-h b{color:var(--txt);font-family:var(--mono);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:#15161C;border-radius:4px;outline:none;cursor:pointer;padding:0;border:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--acc);border:2px solid #101014;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid #101014;cursor:pointer}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.seg button{background:#15161C;border:1px solid var(--line);color:var(--dim);padding:6px 10px;border-radius:3px;cursor:pointer;font-size:12px;font-weight:600;font-family:var(--sans)}
+.seg button.on{border-color:var(--acc);color:var(--acc);background:rgba(137,169,207,.1)}
+.wfall{display:flex;gap:5px;margin:8px 0 2px}
+.wcol{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.wstack{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:100%;height:172px}
+.wblk{width:100%;border-radius:4px;transition:height .12s ease,margin-bottom .12s ease}
+.wlab{font-size:10px;color:var(--dim);text-align:center;margin-top:4px;line-height:1.25}
+.wval{font:600 10px var(--mono);font-variant-numeric:tabular-nums;margin-bottom:2px}
+.hbar{display:flex;height:24px;border-radius:3px;overflow:hidden;background:#15161C;font:700 10.5px var(--mono)}
+.hbar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:width .12s ease;color:#101014}
+.hbar+.hbar{margin-top:6px}
+.callout{border-radius:4px;padding:8px 11px;margin-top:8px;font-size:12.8px;border:1px solid}
+.co-i{background:rgba(137,169,207,.07);border-color:rgba(137,169,207,.35)}
+.co-w{background:rgba(232,179,60,.07);border-color:rgba(232,179,60,.4)}
+.co-r{background:rgba(229,105,94,.07);border-color:rgba(229,105,94,.4)}
+.co-g{background:rgba(87,201,131,.07);border-color:rgba(87,201,131,.4)}
+.chal{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px dashed #2E2F3C;font-size:12.5px}
+.chal:last-child{border-bottom:0}
+.chal .cbx{width:17px;height:17px;border-radius:3px;border:1.5px solid var(--dim);flex:none;margin-top:1px;text-align:center;line-height:15px;font-size:11px}
+.chal.done .cbx{background:var(--grn);border-color:var(--grn);color:#101014}
+.chal.done{color:var(--dim)}
+.stmt{background:#15161C;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font-size:12px;transition:border-color .15s ease}
+.stmt h4{font-size:11px;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.srow{display:flex;justify-content:space-between;gap:6px;padding:2.5px 2px;border-bottom:1px solid #232430;color:var(--dim)}
+.srow:last-child{border-bottom:0}
+.srow b{font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums;font-weight:600}
+.srow.hl{background:rgba(137,169,207,.14);border-radius:4px;color:var(--txt);animation:pulse .55s ease}
+.srow.tot{color:var(--txt);font-weight:700;border-top:1px solid #2A2B36}
+@keyframes pulse{0%{background:rgba(212,169,79,.45)}100%{background:rgba(137,169,207,.14)}}
+.narr{background:var(--card2);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;padding:10px 12px;margin:10px 0;font-size:13.5px;min-height:56px}
+.bcheck{display:inline-block;padding:3px 10px;border-radius:3px;font:700 10.5px var(--mono)}
+.gauge{height:14px;background:#15161C;border-radius:4px;position:relative;overflow:hidden;margin:8px 0 2px}
+.gauge .z{position:absolute;top:0;left:50%;width:1.5px;height:100%;background:var(--dim);z-index:1}
+.gauge .f{position:absolute;top:0;height:100%;transition:all .12s ease}
+.toast{position:fixed;right:16px;bottom:60px;background:var(--grn);color:#101014;font-weight:700;padding:10px 16px;border-radius:4px;font-size:13px;opacity:0;transform:translateY(8px);transition:all .3s ease;z-index:50;pointer-events:none;max-width:320px}
+.toast.show{opacity:1;transform:none}
+.brg .vv{font-family:var(--mono);font-size:10.5px}
+#dcfHM{font-family:var(--mono)}
+:is(button,input,.tree):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Private &amp; Confidential · Prepared for B. Badwal</div>
+  <h1>M&amp;A + Valuation Fluency Trainer</h1>
+  <span class="sub">Generative drills · spaced repetition · model playgrounds · zero LBO</span>
+</header>
+<nav id="nav"></nav>
+
+<section id="home"></section>
+<section id="queue"></section>
+<section id="ad"></section>
+<section id="mm"></section>
+<section id="cas"></section>
+<section id="ev"></section>
+<section id="flash"></section>
+<section id="chains"></section>
+<section id="mc"></section>
+<section id="ppa"></section>
+<section id="flow"></section>
+<section id="dcf"></section>
+<section id="saw"></section>
+</div>
+<div class="toast" id="toast"></div>
+<footer><b>Space</b> reveal / next · <b>1</b> missed · <b>2</b> shaky · <b>3</b> solid — progress saves automatically in this browser</footer>
+<script>
+"use strict";
+/* ============ UTIL ============ */
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=n=>{const r=Math.round(n*100)/100;return r.toLocaleString("en-US",{maximumFractionDigits:2})};
+const pc=n=>(n>=0?"+":"")+(Math.round(n*10)/10)+"%";
+const today=()=>new Date().toISOString().slice(0,10);
+const T=0.25, INTERVALS=[0,1,3,7,14,30];
+
+/* ============ STORE / SRS ============ */
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem("maflu_v1"))||{}}catch(e){S={}}
+  S.items=S.items||{}; S.sk=S.sk||{}; S.log=S.log||{};}
+function save(){localStorage.setItem("maflu_v1",JSON.stringify(S))}
+function logRep(ok){S.log[today()]=(S.log[today()]||0)+1; save()}
+function gradeItem(id,g){ // g: 1 missed, 2 shaky, 3 solid
+  const it=S.items[id]||{b:0,n:0,m:0};
+  it.n++; if(g===1){it.b=1;it.m++} else if(g===2){it.b=Math.max(1,it.b)} else {it.b=Math.min(6,(it.b||0)+1)}
+  const d=new Date(); d.setDate(d.getDate()+INTERVALS[Math.min(it.b,6)-1]);
+  it.due=d.toISOString().slice(0,10);
+  S.items[id]=it; logRep(g===3); save(); renderNav();
+}
+function gradeSkill(id,ok){const a=S.sk[id]||[]; a.push(ok?1:0); if(a.length>20)a.shift(); S.sk[id]=a; logRep(ok); save();}
+function skillAcc(id){const a=S.sk[id]||[]; return a.length? a.reduce((x,y)=>x+y,0)/a.length : null}
+function dueIds(){const t=today(); return ALL_IDS.filter(id=>{const it=S.items[id]; return it&&it.due&&it.due<=t})}
+function newIds(){return ALL_IDS.filter(id=>!S.items[id])}
+function streak(){let s=0,d=new Date();
+  if(!S.log[today()])d.setDate(d.getDate()-1);
+  while(S.log[d.toISOString().slice(0,10)]){s++;d.setDate(d.getDate()-1)} return s}
+
+/* ============ FLASH BANK (t: ma | val | acct) ============ */
+const FLASH=[
+{t:"val",q:"Two companies have identical earnings. Why might one trade at twice the P/E of the other?",a:"Higher expected growth, lower risk (lower cost of capital), higher returns on capital (less reinvestment needed per dollar of growth), better earnings quality, or lower leverage. P/E compresses all of that into one number — so equal earnings ≠ equal value."},
+{t:"val",q:"Why use EV/EBITDA instead of P/E?",a:"EV/EBITDA is capital-structure neutral (numerator and denominator both pre-debt), ignores D&A differences from asset age or accounting choices, and works across companies with different leverage and tax situations. P/E is distorted by financing decisions and non-operating items."},
+{t:"val",q:"When is P/E actually the better multiple?",a:"Financial institutions (interest is core operations, EV is ill-defined for banks), mature companies with stable comparable capital structures, and any sector where EPS is the market convention. Also useful as a sanity check on what equity holders actually pay for."},
+{t:"val",q:"Why subtract cash when calculating Enterprise Value?",a:"Cash is a non-operating asset — a buyer effectively gets it back at close, reducing the net cost of acquiring the operations. EV must pair with operating metrics (EBITDA, EBIT), so it should reflect only the operating business."},
+{t:"val",q:"Can Enterprise Value be negative? What would that mean?",a:"Yes — when cash exceeds market cap plus debt. The market is valuing the operating business below zero: expected cash burn, litigation, distress, or genuine mispricing (a classic deep-value screen)."},
+{t:"val",q:"Walk me through WACC.",a:"WACC = E/V × cost of equity + D/V × cost of debt × (1−tax), with weights at market values. Cost of equity via CAPM: risk-free rate + beta × equity risk premium. Cost of debt: yield on the company's debt, tax-effected because interest is deductible."},
+{t:"val",q:"Interest rates rise 100bps. What happens to your DCF value?",a:"Risk-free rate rises → cost of equity and debt rise → WACC rises → all cash flows and terminal value discounted more heavily → value falls. Terminal value gets hit hardest since it sits furthest out. Growth assumptions may also come down."},
+{t:"val",q:"Why do we unlever and relever beta? Give the formula.",a:"Peer betas embed each peer's capital structure. Unlever to isolate business risk: βu = βl / (1 + (1−t) × D/E). Then relever at the target's structure: βl = βu × (1 + (1−t) × D/E). Apples-to-apples business risk, your leverage."},
+{t:"val",q:"Two ways to calculate terminal value — and how do you sanity-check it?",a:"Gordon growth: FCF × (1+g)/(WACC−g), with g below long-run GDP/inflation (~2-3%). Exit multiple: terminal EBITDA × a defensible multiple. Cross-check each against the other (implied growth / implied multiple), and check TV as % of total EV — typically 60-80%; much higher means your explicit period is doing no work."},
+{t:"val",q:"What is the mid-year convention and why use it?",a:"Cash flows arrive throughout the year, not on Dec 31 — so discount at t−0.5 instead of t. It modestly raises the valuation and is more economically accurate for businesses with even cash generation."},
+{t:"val",q:"Levered vs unlevered free cash flow — which do you use for what?",a:"Unlevered FCF (before interest) → discount at WACC → Enterprise Value. Levered FCF (after interest and debt payments) → discount at cost of equity → Equity Value directly. Never mix — that double-counts or drops financing effects."},
+{t:"val",q:"Why exclude interest expense from unlevered FCF?",a:"UFCF must be capital-structure neutral — the cost of debt is already captured in the WACC through the after-tax cost of debt. Deducting interest in the cash flows AND discounting at WACC double-counts financing."},
+{t:"val",q:"When is a DCF least reliable?",a:"Early-stage or unprofitable companies (no visibility), cyclicals at peak or trough (normalize first), banks (can't separate financing from operations), and whenever terminal value dominates — at that point you've built a multiple with extra steps."},
+{t:"val",q:"What are the most sensitive assumptions in a DCF?",a:"WACC and the terminal assumption (growth rate or exit multiple). Small changes swing value enormously because terminal value is 60-80% of the total — which is why every DCF ships with a sensitivity table on those two axes."},
+{t:"val",q:"A company does a $100M buyback with cash on hand. Effect on EV and P/E?",a:"Equity value falls ~$100M, but cash also falls $100M, so EV is unchanged — operations didn't change. Share count drops, so EPS rises; P/E typically falls slightly (price down, EPS up) as long as the earnings yield exceeds the after-tax return the cash was earning."},
+{t:"ma",q:"Why would one company buy another?",a:"Synergies (cost or revenue), faster growth or market access than building organically, acquiring capabilities/technology/talent, consolidation economics, believing the target is undervalued, or defense (pre-empting a competitor). The test: is the target worth more inside than the price paid?"},
+{t:"ma",q:"Cost vs revenue synergies — which do buyers and the market believe?",a:"Cost synergies: headcount, facilities, procurement, overlapping functions — controllable, so they're credited. Revenue synergies (cross-selling, pricing) depend on customer behavior and get heavily haircut or ignored. Rule of thumb: banks model cost synergies; boards dream about revenue synergies."},
+{t:"ma",q:"Why do acquirers pay a control premium?",a:"Control of cash flows, strategy, and the balance sheet has value; the buyer expects synergies and must share some with sellers to win; and competitive processes bid the price up. Typical premiums run 20-40% over the unaffected price."},
+{t:"ma",q:"Quick rule: when is a 100% stock deal accretive?",a:"When the acquirer's P/E exceeds the P/E paid for the target (including premium). You're issuing 'expensive' currency to buy 'cheap' earnings — each share issued brings in more EPS than it dilutes. Flip it and the deal is dilutive before synergies."},
+{t:"ma",q:"Cash vs debt vs stock — how do you rank accretiveness?",a:"Compare each financing's after-tax cost to the target's earnings yield (1 ÷ P/E paid). Cash 'costs' the after-tax interest you stop earning; debt costs after-tax interest paid; stock costs the acquirer's own earnings yield (1 ÷ acquirer P/E). Cheapest source is most accretive — usually cash, then debt, then stock when rates are low."},
+{t:"ma",q:"Why would an acquirer use stock even when it's more dilutive?",a:"Preserve cash and debt capacity, share deal risk with the seller, deal size beyond borrowing capacity, protect credit ratings, or the target wants tax-deferred consideration (stock-for-stock reorganizations defer capital gains)."},
+{t:"ma",q:"Fixed exchange ratio vs fixed value — who bears the price risk between sign and close?",a:"Fixed exchange ratio: share count locked, so the TARGET bears acquirer price risk (deal value floats). Fixed value (floating ratio): dollar value locked, so the ACQUIRER bears the risk via share count. Collars cap the exposure on either structure."},
+{t:"ma",q:"What is a collar in a stock deal?",a:"Bounds on the exchange ratio or deal value that apply if the acquirer's stock moves outside a set range between signing and closing — protecting each side from extreme moves, sometimes with walk-away rights at the edges."},
+{t:"ma",q:"Goodwill vs identifiable intangibles in a deal — what's the difference?",a:"Identifiable intangibles (customer relationships, technology, brand, backlog) are separately valued in purchase accounting and amortized over useful lives — hitting future EPS. Goodwill is the residual you can't attribute to anything specific; it isn't amortized, just tested annually for impairment."},
+{t:"ma",q:"Why do write-ups in a stock acquisition create a deferred tax liability?",a:"Book basis steps up to fair value but tax basis carries over — so future book depreciation exceeds tax depreciation, meaning you'll owe more cash tax than book tax implies. DTL = write-up × tax rate, and it also increases goodwill in the allocation."},
+{t:"ma",q:"Stock purchase vs asset purchase — who prefers which and why?",a:"Buyers prefer asset deals: step-up in tax basis (depreciation/amortization tax shield), cherry-pick assets, leave behind unknown liabilities. Sellers prefer stock deals: one layer of tax, clean exit of the whole entity. A 338(h)(10) election lets certain stock deals (S-corps, subsidiaries) be treated as asset sales for tax — often with the buyer compensating the seller for the extra tax."},
+{t:"ma",q:"What is an earnout and when do you use one?",a:"Contingent consideration paid if the target hits agreed milestones (revenue, EBITDA, product approval). Bridges valuation gaps when buyer and seller disagree about the future, keeps sellers motivated post-close — and generates more disputes than almost any other deal term."},
+{t:"ma",q:"Explain a working capital peg.",a:"The purchase agreement sets a normalized level of net working capital the target must deliver at close. Actual vs peg adjusts the price dollar-for-dollar — preventing the seller from juicing the price by draining working capital (stretching payables, collecting receivables) before close."},
+{t:"ma",q:"What is contribution analysis and when does it matter?",a:"Compare each party's contribution of revenue, EBITDA, and net income to the combined company against the ownership split implied by the exchange ratio. If a side contributes 45% of EBITDA but gets 35% ownership, the ratio is off. Central in mergers of equals and stock deals."},
+{t:"ma",q:"If accretion/dilution isn't value creation, why does everyone care?",a:"EPS is the market's shorthand and management guides on it — a dilutive deal invites a stock hit and awkward calls, whatever the NPV. But strategically: a dilutive deal can create value (buying high-growth) and an accretive one can destroy it (overpaying with cheap debt). Say both in an interview."},
+{t:"ma",q:"How do you calculate breakeven synergies?",a:"The pre-tax synergies that make the deal EPS-neutral: take the EPS shortfall × pro forma shares to get the after-tax net income gap, then divide by (1 − tax rate). Then judge credibility: breakeven synergies at 2% of the target's cost base is believable; at 20% it isn't."},
+{t:"ma",q:"What is a fairness opinion?",a:"A bank's letter to the board stating the consideration is fair, from a financial point of view, to shareholders — backed by DCF, comps, and precedent analyses. Functionally: board process protection and litigation shield, delivered by a bank not conflicted by the success fee (hence independent-opinion providers)."},
+{t:"ma",q:"Walk me through a sell-side process.",a:"Preparation: positioning, CIM, teaser, buyer list. Round 1: teasers + NDAs out, CIM to signed parties, indicative bids (IOIs). Round 2: management presentations, data room diligence, draft SPA, final binding bids (LOIs). Then exclusivity with the winner, confirmatory diligence, negotiate SPA, sign, regulatory clearance, close."},
+{t:"ma",q:"What is an MAE clause?",a:"Material Adverse Effect — the buyer's right to walk if the target's business deteriorates fundamentally between sign and close. Heavily negotiated carve-outs (market-wide events, war, pandemics) make it very hard to invoke successfully — courts have upheld only a handful (e.g., Akorn/Fresenius)."},
+{t:"ma",q:"Name the classic hostile takeover defenses.",a:"Poison pill (shareholder rights plan diluting the raider), staggered board, white knight (friendly alternative buyer), Pac-Man defense (bid for the acquirer), crown jewel sale, golden parachutes, and supermajority provisions."},
+{t:"ma",q:"What is negative goodwill?",a:"A bargain purchase — price below fair value of net assets acquired, usually a distressed or forced seller. Under current accounting you re-check the valuation, then book the excess as a gain on the income statement at close."},
+{t:"acct",q:"Is goodwill impairment tax-deductible, and how does it flow through the statements?",a:"Usually not deductible (goodwill from stock acquisitions has no tax basis) — so it cuts net income with NO tax shield, gets added back fully on the cash flow statement as non-cash, and reduces goodwill on the balance sheet. A signal the acquirer overpaid."},
+{t:"acct",q:"Why is noncontrolling interest added in the EV bridge?",a:"When you own >50%, you consolidate 100% of the sub's revenue and EBITDA even though you don't own it all. EV must be consistent with those metrics, so you add the value of the piece you don't own (the NCI) to the bridge."},
+{t:"acct",q:"Ownership thresholds: investment accounting in one breath.",a:"Under ~20%: investment at fair value (or cost), only dividends/marks hit the IS. 20-50%: equity method — one line for your share of net income, balance grows with earnings less dividends. Over 50%: full consolidation with NCI backing out what you don't own."},
+{t:"acct",q:"How did ASC 842 change operating leases — and the IFRS 16 trap?",a:"Operating leases came on-balance-sheet: right-of-use asset and lease liability. Under US GAAP the IS keeps a single straight-line operating lease expense (in EBITDA), but under IFRS 16 it splits into depreciation + interest — so IFRS EBITDA is inflated vs GAAP. Watch it in cross-border comps."},
+{t:"acct",q:"FIFO vs LIFO under inflation — effects on the statements?",a:"LIFO expenses newest (costlier) inventory: higher COGS, lower net income, lower taxes (the real reason it exists), and understated inventory on the BS. FIFO is the mirror image. LIFO is banned under IFRS; the LIFO reserve footnote lets you convert."},
+{t:"acct",q:"Why is an increase in accounts receivable a use of cash?",a:"Revenue was recognized without cash arriving — net income overstates cash collected, so the AR increase is subtracted in cash flow from operations. The classic gap between being profitable and being liquid."},
+{t:"acct",q:"Stock-based comp is added back on the CFS. So is it a real expense?",a:"It's non-cash today, so it's added back — but it's a genuine economic cost paid in dilution. Analysts handle it via diluted share counts, or by treating SBC as a cash-equivalent cost in FCF. Companies that tout 'FCF' with huge SBC add-backs deserve skepticism."},
+{t:"acct",q:"Deferred revenue vs accrued expenses — both liabilities, what's the difference?",a:"Deferred revenue: cash received BEFORE you deliver — an obligation to perform. Accrued expense: cost incurred BEFORE you pay — an obligation to pay. One unwinds into revenue, the other unwinds into cash going out."},
+{t:"acct",q:"What happens to a target's NOLs in an acquisition?",a:"Section 382: a change of control caps annual NOL usage at roughly equity purchase price × the long-term tax-exempt rate. So a $1B deal at ~3% allows only ~$30M of NOLs per year — big NOL balances are usually worth far less to a buyer than their face value."},
+{t:"acct",q:"How can a profitable company go bankrupt?",a:"Earnings aren't cash: working capital soaking up cash as it grows, heavy capex, debt maturities it can't refinance, or customer concentration collapsing collections. Profit is an opinion; cash and maturities are facts."},
+{t:"acct",q:"What are the red flags of poor earnings quality?",a:"CFO persistently below net income, receivables/DSO growing faster than revenue, 'one-time' charges that recur every year, aggressive capitalization of costs, serial acquisitions muddying organic trends, and changes in accounting policies near guidance misses."},
+{t:"acct",q:"Where does PIK interest show up in the three statements?",a:"IS: interest expense (reduces pre-tax income). CFS: added back as non-cash in operations. BS: the debt balance grows by the accrued amount instead of cash leaving. Net effect: earnings hit today, cash preserved, bigger claim later."},
+];
+</script>
+<script>
+"use strict";
+/* ============ CHAIN TREES ============ */
+const CHAINS=[
+{t:"ma",title:"Merger model, soup to nuts",desc:"The full walkthrough with the follow-ups they actually ask",nodes:[
+{q:"Walk me through a merger model start to finish.",a:"Step 1: value the target and set the offer — price per share × premium → equity purchase price → plus refinanced debt, less cash → total uses. Step 2: set the financing mix (cash, new debt, stock) → sources. Step 3: purchase price allocation — write up assets, create intangibles and goodwill, book DTLs. Step 4: combine the income statements with adjustments — synergies, new interest expense, foregone cash interest, intangible amortization. Step 5: divide pro forma net income by pro forma shares → accretion/dilution, and sanity-check credit metrics."},
+{q:"How exactly do you get from offer price to total transaction value?",a:"Offer per share × fully diluted target shares (treasury stock method on options, converts if in the money) = equity purchase price. Add target debt that gets refinanced or assumed, subtract target cash used in the deal → enterprise-level transaction value. Fees and financing costs go in uses too."},
+{q:"Walk through purchase price allocation.",a:"Start with equity purchase price less target book equity = total premium to allocate. First write tangible assets to fair value (PP&E, inventory), then recognize identifiable intangibles (customer relationships, technology, brand). Book a DTL on the write-ups (write-up × tax rate) in a stock deal. Whatever's left unexplained is goodwill."},
+{q:"Which adjustments hit the pro forma income statement?",a:"Add target net income; add synergies (tax-effect them); subtract new debt interest, tax-effected; subtract foregone interest on cash used, tax-effected; subtract amortization of newly created intangibles, tax-effected; strip one-time deal fees. Then recompute taxes at the combined rate if you're being precise."},
+{q:"How do you decide the financing mix?",a:"Constraints first: cash available above operating minimums, debt capacity from leverage and coverage ratios the rating agencies and credit docs allow, and how much dilution the acquirer's board will stomach. Then optimize: use the cheapest after-tax sources first (usually cash, then debt) until constraints bind, and fill the rest with stock."},
+{q:"The model's built. What do you sanity-check before showing anyone?",a:"Accretion/dilution vs a back-of-envelope earnings-yield check; pro forma leverage and coverage vs rating thresholds; goodwill as % of purchase price (huge goodwill = paying for hope); synergies vs target cost base for credibility; contribution vs ownership in a stock deal; and that the balance sheet actually balances post-close."}]},
+{t:"ma",title:"Goodwill & write-ups",desc:"PPA mechanics, DTLs, and the amortization drag",nodes:[
+{q:"Why does goodwill get created in an acquisition?",a:"Buyers pay more than the fair value of identifiable net assets — for synergies, control, assembled workforce, future opportunities none of which can be booked as separate assets. Accounting needs the balance sheet to balance, so the excess lands in goodwill."},
+{q:"Give me the goodwill formula with the moving pieces.",a:"Goodwill = equity purchase price − target book equity − asset write-ups − new identifiable intangibles + deferred tax liability created. The DTL adds to goodwill because it's a new liability that must be offset for the balance sheet to balance."},
+{q:"Why exactly does the write-up create a DTL, and what happens to it over time?",a:"In a stock deal, book basis steps up but tax basis doesn't — future book D&A will exceed tax D&A, so cash taxes will run higher than book taxes imply. DTL = write-up × tax rate. It unwinds as the written-up assets depreciate: each year a slice reverses, reducing the liability."},
+{q:"How does intangible amortization affect accretion?",a:"It's a real GAAP expense that cuts pro forma EPS — often 10-15 year straight-line on customer relationships and technology. Many acquirers therefore guide on 'cash EPS' excluding it. In a stock deal it's not tax-deductible for cash tax purposes, which is why cash EPS diverges from GAAP EPS."},
+{q:"Three years later the target underperforms. Walk me through the impairment.",a:"Annual test (or trigger event): compare the reporting unit's fair value to carrying value. If below, write goodwill down. IS: big non-cash charge, usually no tax shield. CFS: added back in full. BS: goodwill and retained earnings drop. Market reads it as management's confession of overpaying."}]},
+{t:"ma",title:"Financing & accretion logic",desc:"The earnings-yield engine behind every A/D answer",nodes:[
+{q:"Give me the fastest way to call accretion or dilution without a model.",a:"Compare the target's earnings yield — 1 ÷ P/E paid — to the after-tax cost of the financing. Cash costs the after-tax interest yield you give up; debt costs after-tax interest paid; stock costs the acquirer's own earnings yield (1 ÷ acquirer P/E). If the earnings you buy yield more than the financing costs, accretive."},
+{q:"So when is an all-stock deal accretive?",a:"When the acquirer's P/E is higher than the P/E paid for the target including premium — equivalently, when the target's earnings yield exceeds the acquirer's. High-P/E acquirers have a cheap currency; that's why frothy markets produce stock deals."},
+{q:"Acquirer at 15x buys a target at 20x paid, all stock. Dilutive — but could it still be accretive with synergies?",a:"Yes. Synergies add after-tax earnings without adding shares. If after-tax synergies exceed the EPS gap × pro forma shares, the deal flips accretive. That's exactly the breakeven synergy calculation — and the interviewer's follow-up is whether that number is credible vs the cost base."},
+{q:"Why do rising interest rates change deal math?",a:"Debt and foregone cash both get more expensive after-tax, so cash/debt deals lose their easy accretion. Meanwhile equity valuations usually compress, which changes relative P/Es. The 2010s pattern — everything is accretive with 2% debt — breaks; deal discipline and synergy quality matter again."},
+{q:"Does accretion mean the deal creates value?",a:"No. Accretion is an accounting artifact of relative yields and financing — buying a low-P/E declining business with cheap debt is accretive and can destroy value; buying a fast grower with stock is dilutive and can create value. Value = synergies + target standalone value − premium paid. Say both, always."}]},
+{t:"ma",title:"Stock vs asset deals & tax",desc:"Step-ups, 338(h)(10), and NOLs",nodes:[
+{q:"Structurally, what's the difference between a stock purchase and an asset purchase?",a:"Stock: buy the entity — everything comes along, known and unknown liabilities included; tax basis of assets carries over. Asset: buy specific assets and liabilities out of the entity — you pick what comes, and asset tax basis steps up to the price paid."},
+{q:"Who prefers which, and why?",a:"Buyers want asset deals: the tax basis step-up creates depreciation and amortization deductions (15-year amortizable goodwill for tax!), and they leave behind contingent liabilities. Sellers want stock deals: one layer of tax at capital gains rates and a clean break. C-corp asset sales trigger double tax — corporate gain plus shareholder tax — which is why big public deals are stock deals."},
+{q:"What does a 338(h)(10) election do?",a:"Lets a qualifying stock purchase — S-corps and corporate subsidiaries — be TREATED as an asset sale for tax: legal simplicity of a stock deal, tax step-up of an asset deal. The seller often faces more tax, so buyers 'gross up' the price to share the step-up's value."},
+{q:"How would you value the step-up to the buyer?",a:"PV of the incremental tax shield: the step-up amount amortized/depreciated over its tax life (goodwill: 15-year straight line) × tax rate per year, discounted at something like the cost of debt or WACC. That PV is the most a rational buyer would add to the price for the election."},
+{q:"And the target's NOLs — what survives?",a:"In a stock deal, Section 382 caps annual usage at equity purchase price × long-term tax-exempt rate (a few percent), so the PV of big NOL balances collapses. In a true asset deal the NOLs stay behind with the seller entirely."}]},
+{t:"ma",title:"Deal process & the SPA",desc:"From teaser to close — the process questions",nodes:[
+{q:"Walk me through a sell-side auction.",a:"Prep: valuation views, positioning, CIM and teaser, buyer list split strategic vs sponsor. Round 1: teasers out, NDAs signed, CIM distributed, indicative IOIs set the cut. Round 2: management presentations, data room, site visits, draft SPA issued, binding LOIs with markups. Pick the winner on price AND certainty, tight exclusivity, confirmatory diligence, sign, regulatory, close."},
+{q:"What actually differentiates bids beyond headline price?",a:"Certainty of close: financing commitment quality, regulatory risk, board approvals needed. Speed and exclusivity demands. SPA terms — indemnity caps, escrow size, MAE breadth, closing conditions. And for management: their own future. A clean bid at 98 often beats a conditional bid at 100."},
+{q:"What are the key economic terms in an SPA besides price?",a:"Working capital peg and adjustment mechanics; indemnification — survival periods, caps, baskets/deductibles; escrow or holdback size; reps and warranties scope (or RWI insurance replacing seller indemnity); closing conditions and MAE definition; termination fees both directions; covenants between sign and close."},
+{q:"Cash-free debt-free — what does that actually mean?",a:"Price is set on enterprise value assuming the seller keeps/extracts cash and pays off debt at close. The equity check = EV − net debt ± working capital adjustment vs peg. All the fights happen in the definitions: what counts as debt-like items (leases, earnouts, deferred comp, unpaid bonuses) and what's normalized working capital."},
+{q:"Sign to close — what can go wrong?",a:"Regulatory: HSR second requests, CFIUS, foreign clearances — timing and divestiture risk. Financing failure (hence reverse termination fees). MAE events. Shareholder votes failing or activists intervening. Interloper topping bids under go-shop or fiduciary-out provisions. Good bankers underwrite certainty, not just price."}]},
+{t:"ma",title:"Synergies & the premium test",desc:"Who wins the deal economics",nodes:[
+{q:"How do you categorize synergies?",a:"Cost: headcount overlap, facilities, procurement scale, redundant public-company and IT costs — quantifiable and largely controllable. Revenue: cross-sell, geographic expansion, pricing power — real sometimes, but dependent on customers cooperating. Financial: tax optimization, cheaper funding. Credibility runs in that order."},
+{q:"The simplest test of whether a deal makes economic sense?",a:"PV of net synergies vs premium paid. If you pay a $2B premium, the after-tax synergies — capitalized, net of costs-to-achieve — must be worth more than $2B, or you've transferred all the value (and more) to the seller's shareholders. Most of the time, sellers capture most of the synergies through the premium."},
+{q:"How do you value a synergy stream?",a:"Like any cash flow: after-tax run-rate synergies, ramp over 2-3 years, minus one-time costs to achieve (often 1-1.5x the run-rate), discounted at the target's cost of capital or higher given execution risk. Quick check: run-rate after-tax synergies × a conservative multiple, less costs to achieve."},
+{q:"Why do interviewers push on 'costs to achieve'?",a:"Because synergies aren't free: severance, systems integration, rebranding, facility exits, retention bonuses. Rule of thumb is one to one-and-a-half times run-rate cost synergies, spent in the first two years. A model with synergies and no integration costs is a red flag."},
+{q:"Deal announced: acquirer stock drops 8%. What is the market saying?",a:"The premium paid exceeds the market's estimate of synergy value to the acquirer — value transferred to the target's shareholders — or the market doubts execution, dislikes the strategic logic, fears the financing (dilution, leverage), or reads the deal as management empire-building. The 8% is the market re-pricing all of that instantly."}]},
+{t:"ma",title:"Mergers of equals & contribution",desc:"Exchange ratios, social issues, MOE math",nodes:[
+{q:"What makes a deal a 'merger of equals'?",a:"Similar sizes, low or no premium, stock-for-stock, shared governance — board split, negotiated CEO/chairman roles, sometimes a new name and HQ. Economically it's still an acquisition (someone's shareholders end up with more than 50%), but it's framed to avoid paying a premium either way."},
+{q:"How is the exchange ratio set in an MOE?",a:"Anchored to relative contribution: each side's share of combined revenue, EBITDA, net income, and FCF, cross-checked against relative market caps over multiple periods (30/60/90-day VWAPs). The negotiated ratio lands near those contribution percentages — that's exactly what contribution analysis is for."},
+{q:"One side contributes 55% of EBITDA but is getting 48% ownership. What do you tell the board?",a:"The ratio undervalues them on current earnings — so the other side must be bringing something the trailing numbers miss: faster growth, better margins ahead, more synergy enablement, or a premium being implicitly conceded. If none of that holds, negotiate the ratio up or walk. Contribution analysis frames the ask precisely."},
+{q:"What are 'social issues' and why do they kill deals?",a:"Who's CEO, who chairs the board, whose name survives, where HQ sits, whose systems win. They're economically small but power-loaded — more MOEs die on social issues than on price. Bankers sequence them early precisely because they're binary."},
+{q:"Why do MOEs so often disappoint?",a:"No control premium means no forcing mechanism: shared governance slows decisions, 'balance' drives suboptimal integration choices (two HQs, co-CEOs), cultural stalemates fester, and cost synergies get soft-pedaled to keep the peace. The structure that makes the deal signable makes it hard to run."}]},
+{t:"ma",title:"A/D mental-math shortcuts",desc:"Drill the yield-vs-cost engine until it's reflex",nodes:[
+{q:"Give me the 100% stock shortcut, precisely.",a:"Compare P/Es — or equivalently earnings yields. Accretive iff acquirer P/E > P/E paid (target yield > acquirer yield). Intuition: EPS = NI ÷ shares; issuing shares at your P/E to buy earnings at a lower P/E raises NI faster than share count."},
+{q:"Now the cash and debt shortcut.",a:"Target earnings yield (1 ÷ P/E paid) vs after-tax cost of the money. Cash: foregone interest × (1−t). Debt: coupon × (1−t). Example: paying 20x = 5% yield; debt at 6% pre-tax is 4.5% after-tax at a 25% rate → accretive by a whisker. Rates at 8% → 6% after-tax → dilutive."},
+{q:"Mixed financing — how do you handle 50/50 stock/debt in your head?",a:"Weight the costs: 50% × acquirer earnings yield + 50% × after-tax debt cost = blended cost of acquisition. Compare to target yield. This 'weighted cost vs yield' framing handles ANY mix and is exactly what the interviewer wants to hear you reach for."},
+{q:"How do you estimate the MAGNITUDE of accretion, not just direction?",a:"Approximate % accretion ≈ (target yield − blended after-tax financing cost) × equity purchase price ÷ acquirer net income... intuitively: the spread you earn on the money spent, scaled by your earnings base. For stock-heavy deals, adjust for the larger share count. It's rough, but interviewers reward a mechanism over a shrug."},
+{q:"And synergies in the shortcut?",a:"Add after-tax synergies to the earnings you're buying: effective yield = (target NI + after-tax synergies) ÷ equity purchase price. Then same comparison vs financing cost. This also shows why synergy claims conveniently appear exactly when the raw deal math is dilutive."}]},
+{t:"acct",title:"The $10 depreciation gauntlet",desc:"The classic, plus the follow-ups that separate candidates",nodes:[
+{q:"Depreciation goes up $10. Walk through the three statements. Tax rate 25%.",a:"IS: pre-tax income −10, tax −2.50, net income −7.50. CFS: NI −7.50, add back +10 non-cash → CFO +2.50, cash +2.50. BS: cash +2.50, PP&E −10 → assets −7.50; retained earnings −7.50. Balances. Cash goes UP because depreciation is a non-cash expense with a real tax shield."},
+{q:"Now year two — depreciation back to normal. What lingers?",a:"Nothing new flows, but the balance sheet carries the history: PP&E is still $10 lower, cash still $2.50 higher, retained earnings still $7.50 lower. Statements are flows; the balance sheet is the accumulated state."},
+{q:"Same $10, but it's 100% bonus depreciation for tax while book stays straight-line. Now what?",a:"Book IS unchanged from normal. But cash taxes fall by 10 × 25% = $2.50 more than book taxes show → a deferred tax liability builds. CFS: the DTL increase is a source of cash. BS: cash up, DTL up. Later, when tax depreciation runs out but book continues, the DTL unwinds and cash taxes catch up."},
+{q:"If you could only have one statement to judge a business, which and why?",a:"Cash flow statement. Cash is hardest to manipulate and businesses die from cash, not earnings. From CFO less capex I get true owner earnings; the IS is opinion-laden (accruals, D&A choices) and the BS is a snapshot without trajectory. Then I'd immediately ask for the other two — the power is in reconciling them."},
+{q:"Inventory write-down of $100, same tax rate — and why is it NOT identical to the depreciation case?",a:"Mechanics are parallel: NI −75, add back +100, cash +25, inventory −100, retained earnings −75. The difference is signal: depreciation is planned allocation of a past investment; a write-down is an admission — demand collapsed, product failed, or purchasing overshot. Same arithmetic, very different conversation with the CFO."}]},
+{t:"val",title:"DCF under interrogation",desc:"Soup to nuts, then the stress-test follow-ups",nodes:[
+{q:"Walk me through a DCF.",a:"Project unlevered FCF 5-10 years: revenue drivers → EBIT → tax it (NOPAT) → add back D&A, subtract capex and working capital investment. Discount at WACC. Add a terminal value — Gordon growth or exit multiple — discounted back. Sum = enterprise value; subtract net debt, prefs, NCI → equity value; divide by diluted shares → per share."},
+{q:"Why unlevered FCF and not net income?",a:"Net income is an accrual measure polluted by capital structure (interest) and non-cash items. UFCF is the cash the OPERATIONS generate for all capital providers — capital-structure neutral, so it pairs with WACC. Financing choices then live entirely in the discount rate, not the cash flows."},
+{q:"Build the WACC for me — where does each input come from?",a:"Cost of equity: rf (10-year Treasury) + levered beta (peer betas unlevered, relevered at target D/E) × equity risk premium (~5-6%), plus size premium if small. Cost of debt: current yield on the company's debt, × (1−t). Weight at MARKET values of debt and equity — not book."},
+{q:"Your terminal value is 85% of total EV. Problem?",a:"It means the explicit forecast barely matters — I've built an exit multiple with extra steps. Fixes: extend the forecast period until the business reaches steady state, check g against WACC (a small spread mechanically inflates TV), and cross-check the implied exit multiple against today's comps. If it still dominates, present the DCF honestly as terminal-assumption-driven."},
+{q:"Give me three situations where you'd distrust the DCF entirely.",a:"Pre-revenue or hypergrowth companies — the forecast is fiction with decimals. Cyclicals mid-cycle — you'll capitalize peak or trough margins into perpetuity unless you normalize. Banks and insurers — you can't separate operating from financing cash flows, so use dividend discount or residual income instead."}]},
+{t:"val",title:"The EV bridge, adversarially",desc:"Every component defended under fire",nodes:[
+{q:"Take me from equity value to enterprise value — every step.",a:"Equity value (diluted market cap) + total debt + preferred stock + noncontrolling interest + (sometimes) unfunded pensions and capitalized leases − cash and equivalents. Logic: EV is the value of operations to ALL claimholders, so add every non-common claim and strip non-operating assets."},
+{q:"Why diluted shares, and how does the treasury stock method work?",a:"Options and converts are real claims. TSM: assume in-the-money options exercise at strike; company uses the proceeds to buy back shares at the current price; net new shares = options × (1 − strike/price). Converts: if in the money, assume conversion (add shares, remove the debt) — whichever treatment is more dilutive."},
+{q:"Defend adding NCI. Most candidates just recite it.",a:"Consolidation makes the metrics 100% of the sub, while equity value reflects only the parent's stake — so EV over EBITDA would be inconsistent: numerator missing a claim the denominator includes. Adding the NCI's fair value restores consistency. The alternative is stripping the sub's share from the metrics, but market NCI value is easier."},
+{q:"Should you always subtract ALL the cash?",a:"No — operating businesses need working cash (retailers' registers, minimum balances, trapped foreign cash pre-tax cost). Purists subtract only excess cash above operating needs. In practice everyone nets all of it and the interviewer wants you to KNOW that's a simplification."},
+{q:"Pensions, leases, earnouts — in or out of the bridge?",a:"Debt-like tests: contractual, fixed, senior to equity. Unfunded pension deficits: add (tax-effected, since contributions are deductible). Finance leases: add; post-842 operating lease liabilities: add IF the multiple's denominator excludes rent (EBITDAR consistency). Earnouts and deferred consideration at fair value: add. The principle beats the list — claims on operations that aren't common equity belong in EV."}]},
+{t:"val",title:"Multiples, chosen like a banker",desc:"Which multiple, when, and the traps",nodes:[
+{q:"Which multiple would you lead with, and why does the answer depend on the sector?",a:"Default: EV/EBITDA — capital-structure and D&A neutral, works across most industrials, consumer, services. But capex-heavy sectors need EV/EBIT or EBITDA−capex (EBITDA flatters companies that must reinvest everything); banks need P/E or P/TBV; real estate uses cap rates/FFO; early-stage software uses EV/Revenue with growth-margin context."},
+{q:"When is EBITDA actively misleading?",a:"When capex is large, recurring, and non-discretionary — telecom, airlines, shipping: two companies with equal EBITDA and wildly different capex burdens are NOT equally valuable. Also under IFRS 16 vs GAAP lease treatment, with heavy capitalized software, or when 'adjusted' EBITDA add-backs have grown a paragraph long. Munger called it 'bullshit earnings' for a reason."},
+{q:"How do you actually pick the comp set?",a:"Business model first, ticker last: same customers, same economics (margins, capital intensity, growth), same cyclicality. Then screen size and geography. 5-10 names beats 25 noisy ones. The honest answer includes: there is judgment here, and the comp set choice often moves the answer more than the multiple math."},
+{q:"Your target trades at 8x; comps trade at 11x. What are the candidate explanations?",a:"Structurally cheaper: lower growth, weaker margins, customer concentration, governance discount, leverage. Or optically cheaper: depressed multiple on peak earnings (cyclical trap), pending litigation, or a stale price. Or genuinely mispriced — the pitch. The job is separating deserved discount from opportunity, metric by metric."},
+{q:"Trading comps vs precedent transactions — why do precedents come in higher?",a:"Control premium (buyers pay for control and synergies), competitive auction dynamics, and often different market vintages. Precedents also embed deal-specific synergies unavailable to a financial buyer. So: trading comps for minority-stake value, precedents for change-of-control value — and label which question you're answering."}]},
+{t:"ma",title:"Deal judgment & red flags",desc:"The 'would YOU do this deal?' round",nodes:[
+{q:"The CEO wants this deal. What would make you advise walking away?",a:"Premium that exceeds any defensible synergy value; financing that stretches leverage past downturn survivability; culture or integration risk in a people-business; diligence surprises (customer concentration, churn, deferred capex); and winner's-curse dynamics — if you only win by outbidding everyone who knows the asset, ask what they saw."},
+{q:"What are the classic signs of overpaying?",a:"Synergies invoked to justify rather than discovered in diligence; breakeven synergies above ~5-10% of target opex; goodwill dominating the purchase price; EPS accretion only via cheap debt on a declining asset; premium far above precedent ranges without a scarcity argument; and 'strategic value' doing the heavy lifting in the board deck."},
+{q:"How does regulatory risk shape deal design?",a:"Horizontal overlap → HSR second request risk → divestiture packages pre-negotiated; CFIUS for foreign buyers near sensitive tech/data; timeline stretching 12-18 months → ticking fees, stronger MAE carve-outs, reverse termination fees sized to the risk; and 'hell-or-high-water' clauses allocating who bears the divestiture burden."},
+{q:"Diligence: what would you dig into hardest for a services business vs a manufacturer?",a:"Services: revenue quality — retention/churn, contract terms, customer concentration, key-person dependency, utilization and wage inflation. Manufacturer: asset condition and deferred capex, unit economics vs capacity, supply chain concentration, environmental liabilities, working capital cyclicality. Both: quality of earnings — are 'adjusted' numbers real?"},
+{q:"A dilutive deal you'd defend, and an accretive one you'd kill.",a:"Defend: high-growth capability acquisition, stock-funded, dilutive year one but NPV-positive on defensible synergies with the growth vector intact — dilution is the price of buying the future. Kill: melting-ice-cube target bought with cheap debt — accretive on day one, value-destructive as the earnings decay, and the leverage stays. EPS optics versus economics: know which master you serve."}]},
+{t:"ma",title:"Earnouts, seller notes & price gaps",desc:"Bridging a stalled negotiation — contingent consideration mechanics",nodes:[
+{q:"Buyer and seller are $2M apart on price and talks are stalling. What tools bridge the gap?",a:"Earnout (contingent consideration): part of the price pays out later only if the business hits agreed targets. Seller note: the seller takes part of the price as subordinated debt. Stock consideration or rollover equity: the seller shares the combined company's upside. Each one converts a DISAGREEMENT about the future into a CONTRACT about the future — that's the whole trick."},
+{q:"Why is EBITDA the standard earnout metric — why not revenue or net income?",a:"Because deals are struck as EBITDA multiples, so the earnout speaks the deal's own language: seller says the business is worth 5.0x on $1M of EBITDA, buyer will only pay 4.0x — so pay $4M now and let the last $1M ride on hitting the EBITDA target. Revenue targets tempt the seller into short-term, riskier sales pushes; net income is too easy to game (cut costs, defer capex, sell assets). EBITDA balances growth against profitability."},
+{q:"Model an earnout through the three statements.",a:"At close it's NOT in sources & uses — no cash has moved. BS: book a contingent-consideration liability at fair value (present value of the probability-weighted payout). IS: each period the fair-value change runs through non-operating gains/losses — a LOSS means the payout probability went UP (the business is performing), a gain means it fell. CFS: the actual payout hits when targets are met; the remeasurements in between are non-cash. Saying 'a loss is good news here' out loud is the flex."},
+{q:"Who does an earnout actually favor?",a:"Mostly the buyer: the seller carries the underperformance risk, the price is only paid if earned, and the seller stays motivated through transition. Structure decides how lopsided: pro-rata tiers are seller-friendly; all-or-nothing binary payouts pile the risk on them. And know the dark side — earnouts generate more post-close disputes than almost any other term, so who controls the P&L during the earnout period is the real negotiation."},
+{q:"A seller note — why would a seller ever lend the buyer part of their own purchase price?",a:"Because it closes the deal: it fills a financing gap, signals the seller's confidence in the business, and pays a high fixed coupon (usually subordinated, often with PIK or conversion features). Once the seller is a lender, downside protection becomes their problem too — they'll make the transition succeed. Modeled exactly like any other debt tranche in sources & uses."}]},
+{t:"ma",title:"Divestitures, carve-outs & spin-offs",desc:"The separation menu and who wins from each",nodes:[
+{q:"The board decides a segment no longer fits. Walk me through the separation menu.",a:"Divestiture: sell the unit outright for cash — clean exit. Equity carve-out: IPO a minority slice (a 'partial IPO') — the parent usually keeps >50% and the unit becomes its own listed entity. Spin-off: distribute the new entity's shares to your existing shareholders, typically tax-free. The choice turns on three things: does the parent need cash, what's the tax cost, and is a public currency for the unit worth having."},
+{q:"Divestiture vs carve-out — what actually differs?",a:"A divestiture sells the WHOLE unit: cash to the parent, business gone. A carve-out sells a PORTION of the equity to public investors: the sub becomes a separate legal entity with its own board and management, the parent typically retains control, and proceeds can go to parent, sub, or both. Carve-out keeps upside and control; divestiture is the clean break."},
+{q:"Why do activists push for divestitures?",a:"Sum-of-the-parts: the market may value the pieces above the whole (the conglomerate discount), and a non-core unit dilutes management focus and capital allocation. A sale forces value recognition — usually paired with a demand for the proceeds to come back as buybacks or dividends. And note the optics: a divestiture is arguably an admission the strategy failed, which is exactly the sentence activists put in their letters."},
+{q:"Why is a spin-off often preferred over a sale, tax-wise?",a:"A qualifying spin-off distributes shares to existing holders with no corporate-level tax and no shareholder tax at distribution — versus a cash sale, which triggers corporate gain (and potentially double tax for a C-corp). The trade-off: zero cash proceeds — you're handing shareholders paper, not funding the parent's balance sheet. Cash need is why companies sell instead of spin even when spinning is tax-cheaper."},
+{q:"Post-separation, what does the market actually watch?",a:"Whether the remainco re-rates toward pure-play peer multiples; stranded costs (overhead the divested unit used to absorb); dis-synergies from unwinding shared functions; and whether the spun entity gets orphaned — index funds forced to sell, thin coverage, flowback. Separation math only works if both pieces find their natural owners."}]},
+{t:"ma",title:"Hostile takeovers & defenses",desc:"Tender offers, 13-Ds, pills and staggered boards",nodes:[
+{q:"What makes a takeover 'hostile,' mechanically?",a:"Friendly: negotiated with the board's consent, board recommends to shareholders. Hostile: the board says no, so the acquirer goes around it — a public tender offer straight to shareholders at a premium, or a proxy fight to replace the directors. Usually it's a failed friendly approach that turns hostile, not a bolt from the blue."},
+{q:"A Schedule 13-D hits the tape. What is it and why does the stock pop?",a:"Crossing 5% of a public company's common stock with intent triggers a 13-D within 10 days — and it must state whether the filer intends to seek control. The passive short-form is the 13-G (5%+ but no control intent, under 2% bought in the last 12 months); if intent changes, they must convert to a 13-D within 10 days. The pop: 13-Ds announce activists and potential acquirers — the market prices the chance of a deal or a shake-up on the spot."},
+{q:"Explain the poison pill like I've never heard of one.",a:"A shareholder rights plan: if any single holder crosses a trigger (10–20%), every OTHER shareholder gets the right to buy new shares at a discount — massively diluting the acquirer and making a majority stake prohibitively expensive to assemble. It rarely kills deals outright; it forces the acquirer to negotiate with the board, which alone can redeem the pill. The dead-hand variant auto-issues shares to everyone except the acquirer — same dilution, no shareholder action needed."},
+{q:"Staggered board — why is it such a strong defense in combination?",a:"Only a class of directors (typically a third) stands for election each year, so even a winning proxy campaign needs two-plus annual meetings to take the board. Combine that with a pill — redeemable only by the board — and a hostile acquirer is looking at years, not months. That pill-plus-staggered-board combination is the classic reason hostile bids quietly die."},
+{q:"The board is losing anyway. What are the last-resort, active defenses?",a:"White knight: invite a friendly buyer to top the hostile bid. Crown jewel: agree to sell the most valuable assets if control changes, making the target worth less to the raider. Golden parachutes raise the cost of clearing out management. Pac-Man — bid for the acquirer — mostly a story bankers tell. Each of these burns some value to protect control, which is exactly why courts scrutinize them under the board's fiduciary duties."}]},
+{t:"ma",title:"Pro forma fine print",desc:"Fees, write-downs, synergy math — the adjustments people forget",nodes:[
+{q:"$100 of revenue synergies or $100 of cost synergies — which do you take, and quantify it.",a:"Cost, and it isn't close. At a 40% pre-tax margin and 25% tax: $100 of revenue synergies delivers 100 × 40% × 75% = $30 to the bottom line; $100 of cost synergies delivers 100 × 75% = $75. A dollar of cost saved is a pre-tax dollar; a dollar of revenue drags its own costs along with it. And cost synergies actually get achieved — headcount and facilities are controllable, while revenue synergies depend on customers cooperating."},
+{q:"Transaction fees vs financing fees — what's the accounting difference?",a:"Transaction fees (advisory, legal, accounting) are expensed as incurred — an immediate hit to pro forma net income. Financing fees are capitalized as a contra-liability netted against the debt and amortized over the borrowing's life inside interest expense — a slow bleed instead of a day-one hit. Same wallet, opposite geography — and interviewers love the asymmetry."},
+{q:"Why would deferred revenue get written DOWN in a software acquisition?",a:"Purchase accounting revalues the target's deferred revenue to the FAIR VALUE of the remaining performance obligation — the cost to fulfill it plus a normal margin — which is usually below book. Post-close, the acquirer recognizes LESS revenue than the target would have standalone: the 'deferred revenue haircut' that depresses pro forma revenue and EPS in year one (Adobe–Marketo is the textbook example). Cash already collected doesn't change — this is purely an accounting value call."},
+{q:"What creates incremental D&A in a deal, and where does it bite?",a:"Write-ups: PP&E and newly recognized intangibles get restated to fair value, and the step-up depreciates and amortizes — extra non-cash expense cutting pro forma net income and EPS for the life of the assets. In a stock deal none of it is deductible for cash taxes (that's the DTL), so GAAP EPS falls while cash flow doesn't — which is exactly why 'cash EPS' guidance exists."},
+{q:"Target has $500M of NOLs. What are they really worth to the buyer?",a:"Far less than face. Stock sale: the buyer keeps them, but IRC 382 caps annual usage at equity purchase price × the long-term tax-exempt rate (a few percent), and post-2017 NOLs offset only 80% of taxable income — the PV collapses. Asset sale: the target burns NOLs against its own gain on sale and whatever's left dies with the seller. Big headline NOL balances rarely move the check by much — say the cap, then say the PV point."}]},
+{t:"val",title:"Diluted shares: securities that bite",desc:"TSM, converts, RSUs — the share count under a real offer",nodes:[
+{q:"Walk me through the treasury stock method — including the vested vs unvested debate.",a:"For in-the-money options: assume exercise at the strike, the company uses the proceeds to buy back stock at the current price, so net new shares = options × (1 − strike/price). Convention is vested ITM options; the increasingly common conservative practice includes ALL ITM options, since unvested ones will vest. Name both, pick conservative, move on."},
+{q:"Restricted stock and RSUs — in or out of the diluted count?",a:"Old habit was to ignore unvested restricted stock; modern practice includes it — it will vest, and there's no strike, so no TSM offset: the full share count lands. For SBC-heavy tech companies this is a real number, not a rounding error — and it's a quiet way interviewers check whether your diluted share count is current practice or textbook practice."},
+{q:"Convertible preferred: when does it convert in your count — and what's the double-count trap?",a:"Assume conversion when the conversion value beats the liquidation value — stock at $60 vs a $50-per-share liquidation preference means convert. The trap: once you've converted it into shares, REMOVE the preferred from net debt and non-equity claims. It's either a claim or it's equity — counting it in both places is the classic bridge error."},
+{q:"Convertible bonds?",a:"If in the money, if-converted treatment: add the underlying shares AND remove the debt (and its interest, for EPS purposes). If out of the money, it stays plain debt. GAAP's rule for diluted EPS: whichever treatment is more dilutive governs."},
+{q:"Why does an acquirer obsess over all this when making an offer?",a:"Because offer per share × FULLY DILUTED shares is the actual check. And the offer premium itself pulls more securities into the money — option tranches that were OTM at market become ITM at the offer price — so the diluted count at the OFFER price exceeds the count at the market price. Miss that and you've underbudgeted the equity purchase price on your own deal."}]},
+{t:"val",title:"Beta & WACC under the hood",desc:"Industry betas, leverage, and the 100% debt question",nodes:[
+{q:"Why use an industry beta instead of the company's own regression beta?",a:"Raw regression betas carry huge standard errors — noise, thin trading, one-off company events. The industry approach: unlever each peer's beta to strip out its capital structure, average the pure business risk, then relever at the target's structure. It's also the only route for private companies, which have no trading history to regress at all."},
+{q:"Can levered beta ever be below unlevered beta?",a:"No. Levered = unlevered × (1 + (1−t) × D/E), and D/E can't be negative — leverage only stacks financial risk on top of business risk. They're equal exactly at zero debt. If your model shows otherwise, your D/E or tax input is broken."},
+{q:"Give me high-beta and low-beta sectors and the one-question test.",a:"The test: do people still buy this in a recession? Low beta: utilities, hospitals, consumer staples — demand is non-negotiable. High beta: autos, semiconductors, construction, luxury — purchases deferred the moment the cycle turns. Cyclicality of demand is what drives covariance with the market."},
+{q:"If debt is cheaper than equity, why not finance with 100% debt?",a:"WACC falls with leverage at first — the tax shield — hits an optimum, then RISES: default risk pushes up the cost of debt AND the cost of equity (levered beta climbs), and expected distress costs swamp the shield. Covenants also start constraining how you run the business. That U-shape is the entire capital-structure question in one curve."},
+{q:"Corporate tax rate gets cut. What happens to a DCF?",a:"Three forces, not one: free cash flows RISE (less tax paid), but the after-tax cost of debt RISES (weaker shield) and levered beta — hence cost of equity — rises too. The net is company-specific; you have to flow it through the model. Answering 'value goes up' without mentioning the WACC offset is exactly the shortcut the question is designed to catch."}]},
+{t:"val",title:"Terminal value cross-exam",desc:"Implied checks, the double discount, and mid-year traps",nodes:[
+{q:"Give me both terminal-value cross-checks — multiple → growth and growth → multiple.",a:"Implied g = (TV × r − FCF_final) ÷ (TV + FCF_final); implied exit multiple = Gordon TV ÷ terminal-year EBITDA. Always compute the one you DIDN'T assume: an 8x exit multiple that quietly implies 6% perpetual growth is your model confessing. The cross-check is the answer interviewers actually want when they ask which TV approach you prefer."},
+{q:"Why does the terminal value get discounted again — isn't it already a present value?",a:"The perpetuity formula values the cash flows AS OF the end of the explicit period — it's a year-N value, not a today value. It must come back N years at the discount rate. Skipping that second discount is one of the most common modeling-test catches, and it inflates the valuation enormously."},
+{q:"What bounds the perpetuity growth rate, and what do you use as proxies?",a:"Long-run nominal GDP or the risk-free rate — practically 1–3%. The sanity test: can this company grow at that rate for a hundred years? Anything above economy-wide growth forever means the company eventually IS the economy — say the bound before the interviewer makes you say it."},
+{q:"What's the philosophical problem with the exit multiple approach?",a:"A DCF is supposed to be intrinsic — independent of the market. An exit multiple imports today's comps into your terminal value, so if the market is mispricing the sector, your 'intrinsic' valuation inherits the error. The defensible position: anchor on Gordon growth, cross-check against the implied multiple, and present both."},
+{q:"Mid-year convention — when is it actually wrong?",a:"It assumes cash arrives evenly through the year, so you discount at t−0.5. That breaks for strongly seasonal businesses — a winter-apparel retailer earning everything in Q3–Q4 (think Canada Goose) is closer to period-end than mid-year. Knowing when a refinement DOESN'T apply is worth more than applying it everywhere."}]},
+{t:"val",title:"Multiples, leverage & P/E riddles",desc:"The comparison traps hiding in simple ratios",nodes:[
+{q:"Two identical companies, different leverage. Same EV/EBITDA? Same P/E?",a:"EV/EBITDA: essentially the same — numerator and denominator are both capital-structure neutral (only second-order variation through cost of capital). P/E: diverges — interest expense cuts the levered twin's EPS, and equity holders price the extra risk, so it usually trades at a LOWER P/E unless the debt is visibly funding growth. This pair is the cleanest test of whether you understand what each multiple holds constant."},
+{q:"EPS fell from $2 to $1 over four years; the price sat at $10 the whole time. P/E went 5x → 10x. Read it.",a:"Multiple expansion on deteriorating earnings. Either the market believes the decline is temporary — heavy investment today, recovery priced in — or the stock is now simply overvalued on hope. A P/E rising on bad news is a question, not an answer: your job is to figure out which story the fundamentals support."},
+{q:"LTM vs forward multiples — the trade-offs?",a:"LTM: actual, audited, no analyst subjectivity — but stale and polluted by one-time items. Forward: matches valuation's forward-looking logic — but rests on estimates, which get unreliable fast for small caps with thin coverage. Practice: show both, lean forward for growth stories, and normalize LTM for non-recurring items before quoting it."},
+{q:"When do P/B, revenue multiples, and user multiples each earn their place?",a:"P/B: balance-sheet businesses whose assets mark near market — banks, insurers. EV/Revenue: when EBITDA is negative and profit multiples are meaningless. EV/MAU or EV/DAU: pre-revenue internet, where engagement is the only value proxy available. The multiple you pick is a statement about where the value actually lives — be ready to defend the statement."},
+{q:"Two housekeeping questions that separate careful analysts: calendarization, and does the target belong in its own comp set?",a:"Calendarize every comp to a common fiscal year-end (convention: December) or seasonality and cyclicality corrupt the comparison. Target in the peer group: most exclude it — self-referential skew — but the counterargument says if comps assume the market is right on average, the target belongs. Know both positions and commit to one out loud."}]},
+{t:"acct",title:"Taxes in the model",desc:"Effective vs marginal, DTL/DTA mechanics, contra-accounts",nodes:[
+{q:"Effective vs marginal tax rate — and which one goes in the DCF?",a:"Effective = taxes paid ÷ pre-tax book income — it embeds deferrals and credits. Marginal = the statutory rate on the next dollar. In a DCF: near-term years on the effective rate (it matches reality), then normalize toward the marginal rate by the terminal period — running the effective rate forever implicitly assumes the deferrals never unwind, and DTLs/DTAs by definition go to zero eventually."},
+{q:"Why is depreciation the classic DTL story — and when does it flip?",a:"Accelerated tax depreciation exceeds straight-line book depreciation early in an asset's life → cash taxes run below book taxes → the DTL builds. Mid-life comes the inflection: tax depreciation exhausts while book keeps going → cash taxes now EXCEED book, and the DTL unwinds. Cumulative depreciation is identical under both — it's timing, never forgiveness."},
+{q:"A company books a $10M pre-tax loss. Walk me through the DTA.",a:"No refund check arrives. The loss becomes an NOL carryforward, but GAAP recognizes the future tax benefit NOW — that's the DTA. As profits return, the NOLs offset taxable income (capped at 80% of taxable income for post-2017 losses) and the DTA reverses. If future profits look doubtful, a valuation allowance writes the DTA down — which is management publicly editorializing about its own future."},
+{q:"Contra-account speed round: one contra-liability, one contra-asset, one contra-equity.",a:"Contra-liability: capitalized financing fees (or OID) netted directly against the debt balance. Contra-asset: accumulated depreciation against gross PP&E. Contra-equity: treasury stock from buybacks. Direction-flipped accounts that let the balance sheet show gross and net at the same time — niche, but it's a favorite screen for who actually knows debits from credits."},
+{q:"Defined benefit vs defined contribution pensions — in one breath.",a:"Defined contribution: employer pays a set amount in, expense hits SG&A, done — clean. Defined benefit: employer promises future payouts, so each period it books an ESTIMATED pension expense; if cash contributed is less than the expense, a liability builds (more: a prepaid asset), and the book-vs-tax differences spin off DTAs/DTLs. Expected-value accounting is why DB plans are the messy ones — and why they show up in the EV bridge as debt-like items."}]},
+];
+/* ============ CASCADE TEMPLATES ============ */
+function xN(){return pick([10,20,40,100])}
+const CASC=[
+{id:"k1",name:"Depreciation +X",gen(){const X=xN();return{q:`Depreciation increases by <b>$${X}</b>. Tax rate 25%. Walk through all three statements.`,
+a:`<div class=step><span class=k>IS:</span> Pre-tax income −${X} → taxes −${fmt(X*.25)} → net income <span class=num>−${fmt(X*.75)}</span>.</div><div class=step><span class=k>CFS:</span> NI −${fmt(X*.75)}, add back +${X} non-cash → CFO <span class=num>+${fmt(X*.25)}</span>. Cash UP.</div><div class=step><span class=k>BS:</span> Cash +${fmt(X*.25)}, PP&E −${X} → assets −${fmt(X*.75)}; retained earnings −${fmt(X*.75)}. Balances.</div><div class=tip><b>Flag:</b> cash rises because of the tax shield — the interviewer is checking you say that unprompted.</div>`}}},
+{id:"k2",name:"Inventory write-down X",gen(){const X=xN();return{q:`The company writes down <b>$${X}</b> of inventory. Tax rate 25%. All three statements.`,
+a:`<div class=step><span class=k>IS:</span> Write-down hits COGS/impairment: pre-tax −${X}, NI <span class=num>−${fmt(X*.75)}</span>.</div><div class=step><span class=k>CFS:</span> NI −${fmt(X*.75)}, add back +${X} non-cash → CFO <span class=num>+${fmt(X*.25)}</span>.</div><div class=step><span class=k>BS:</span> Inventory −${X}, cash +${fmt(X*.25)} → assets −${fmt(X*.75)}; RE −${fmt(X*.75)}.</div><div class=tip><b>Flag:</b> mechanically identical to depreciation — but say what it SIGNALS: demand miss, obsolescence, or buying discipline failure.</div>`}}},
+{id:"k3",name:"Buy equipment, then year 1",gen(){const X=pick([100,200,500]);const D=X/5;return{q:`Company buys equipment for <b>$${X}</b> cash (5-yr straight-line, no salvage). Walk through <b>at purchase</b>, then <b>after year 1</b>. Tax 25%.`,
+a:`<div class=step><span class=k>At purchase — IS:</span> nothing. Capex is not an expense.</div><div class=step><span class=k>CFS:</span> investing −${X}. Cash −${X}.</div><div class=step><span class=k>BS:</span> cash −${X}, PP&E +${X}. Balances, no equity impact.</div><div class=step><span class=k>Year 1 — IS:</span> depreciation ${fmt(D)} → NI <span class=num>−${fmt(D*.75)}</span>.</div><div class=step><span class=k>CFS:</span> NI −${fmt(D*.75)} +${fmt(D)} add-back → CFO +${fmt(D*.25)}.</div><div class=step><span class=k>BS:</span> net PP&E ${fmt(X-D)}; cumulative cash −${fmt(X-D*.25)}; RE −${fmt(D*.75)}.</div>`}}},
+{id:"k4",name:"Deferred revenue X",gen(){const X=xN();return{q:`Customer prepays <b>$${X}</b> cash for a 1-year subscription, day one. Statements at collection, then after the year. Tax 25%.`,
+a:`<div class=step><span class=k>At collection — IS:</span> nothing. No revenue until earned.</div><div class=step><span class=k>CFS:</span> deferred revenue +${X} is a working capital source → CFO <span class=num>+${X}</span>.</div><div class=step><span class=k>BS:</span> cash +${X}, deferred revenue liability +${X}.</div><div class=step><span class=k>Over the year:</span> revenue +${X} recognized, DR liability unwinds to 0; NI +${fmt(X*.75)} (ignoring costs); CFS shows NI up but DR change −${X}, netting the cash already collected.</div><div class=tip><b>Flag:</b> this is why SaaS cash flow leads earnings — billings today, revenue over time.</div>`}}},
+{id:"k5",name:"Credit sale +X",gen(){const X=xN();return{q:`Company makes a <b>$${X}</b> sale entirely on credit (ignore COGS). Tax 25%. All three statements.`,
+a:`<div class=step><span class=k>IS:</span> revenue +${X} → NI <span class=num>+${fmt(X*.75)}</span>.</div><div class=step><span class=k>CFS:</span> NI +${fmt(X*.75)}, but AR +${X} is a use of cash → CFO <span class=num>−${fmt(X*.25)}</span>. Cash DOWN despite profit (you still paid tax in cash).</div><div class=step><span class=k>BS:</span> AR +${X}, cash −${fmt(X*.25)} → assets +${fmt(X*.75)}; RE +${fmt(X*.75)}.</div><div class=tip><b>Flag:</b> profitable and cash-negative in one move — earnings quality in miniature.</div>`}}},
+{id:"k6",name:"Stock comp X",gen(){const X=xN();return{q:`Company records <b>$${X}</b> of stock-based compensation. Tax 25%. All three statements.`,
+a:`<div class=step><span class=k>IS:</span> SBC expense −${X} → NI <span class=num>−${fmt(X*.75)}</span>.</div><div class=step><span class=k>CFS:</span> add back +${X} non-cash → CFO <span class=num>+${fmt(X*.25)}</span>.</div><div class=step><span class=k>BS:</span> cash +${fmt(X*.25)}; RE −${fmt(X*.75)} but APIC +${X} → equity net +${fmt(X*.25)}. Balances.</div><div class=tip><b>Flag:</b> non-cash but NOT costless — the cost is dilution, which is why share count grows.</div>`}}},
+{id:"k7",name:"Issue debt X",gen(){const X=pick([100,200,500]);return{q:`Company issues <b>$${X}</b> of debt at year-end (no interest accrued yet). All three statements.`,
+a:`<div class=step><span class=k>IS:</span> nothing — raising money is not income.</div><div class=step><span class=k>CFS:</span> financing +${X}. Cash +${X}.</div><div class=step><span class=k>BS:</span> cash +${X}, debt +${X}. No equity impact.</div><div class=step><span class=k>Follow-up they'll ask:</span> next year, interest at say 5%: IS −${fmt(X*.05)} pre-tax → NI −${fmt(X*.05*.75)}; CFO down accordingly; cash lower.</div>`}}},
+{id:"k8",name:"Buyback X",gen(){const X=pick([100,200,400]);return{q:`Company repurchases <b>$${X}</b> of its own stock. All three statements — and what happens to EPS and ROE?`,
+a:`<div class=step><span class=k>IS:</span> nothing directly (only lost interest on the cash, later).</div><div class=step><span class=k>CFS:</span> financing −${X}. Cash −${X}.</div><div class=step><span class=k>BS:</span> cash −${X}; treasury stock (contra-equity) → equity −${X}. Balances.</div><div class=step><span class=k>Ratios:</span> share count ↓ → EPS ↑ (if earnings yield > after-tax cash yield); equity ↓ → ROE ↑ mechanically; leverage ratios worsen slightly.</div>`}}},
+{id:"k9",name:"Dividend X",gen(){const X=xN();return{q:`Board declares and pays a <b>$${X}</b> cash dividend. All three statements.`,
+a:`<div class=step><span class=k>IS:</span> nothing — dividends are a distribution, not an expense (below the line).</div><div class=step><span class=k>CFS:</span> financing −${X}. Cash −${X}.</div><div class=step><span class=k>BS:</span> cash −${X}; retained earnings −${X}. Balances.</div><div class=tip><b>Flag:</b> compare with buyback: same cash out, but dividend hits RE while buyback hits treasury stock — and buyback shrinks share count.</div>`}}},
+{id:"k10",name:"Goodwill impairment X",gen(){const X=pick([100,200,500]);return{q:`Company impairs <b>$${X}</b> of goodwill (assume non-tax-deductible). All three statements.`,
+a:`<div class=step><span class=k>IS:</span> impairment −${X} with NO tax shield → NI <span class=num>−${X}</span> (full amount).</div><div class=step><span class=k>CFS:</span> add back +${X} non-cash → CFO net 0. Cash unchanged.</div><div class=step><span class=k>BS:</span> goodwill −${X}; RE −${X}. Balances.</div><div class=tip><b>Flag:</b> the trap is the tax line — most goodwill has no tax basis, so unlike depreciation there is no cash benefit. Zero cash impact, pure confession of overpayment.</div>`}}},
+{id:"k11",name:"Asset sale with gain",gen(){const B=pick([80,100,200]);const G=pick([20,40]);return{q:`Company sells equipment with book value <b>$${B}</b> for <b>$${B+G}</b> cash. Tax 25%. All three statements.`,
+a:`<div class=step><span class=k>IS:</span> gain on sale +${G} → NI <span class=num>+${fmt(G*.75)}</span>.</div><div class=step><span class=k>CFS:</span> NI +${fmt(G*.75)}, SUBTRACT the ${G} gain (non-operating) from CFO → CFO −${fmt(G*.25)}; investing shows full proceeds +${B+G}. Net cash <span class=num>+${fmt(B+G-G*.25)}</span>.</div><div class=step><span class=k>BS:</span> PP&E −${B}, cash +${fmt(B+G-G*.25)} → assets +${fmt(G*.75)}; RE +${fmt(G*.75)}.</div><div class=tip><b>Flag:</b> the gain is backed OUT of CFO and the full proceeds sit in investing — double-counting it is the #1 miss.</div>`}}},
+{id:"k12",name:"Accrued expense X",gen(){const X=xN();return{q:`Company incurs <b>$${X}</b> of salaries at year-end, unpaid until January. Tax 25%. Statements now, then at payment.`,
+a:`<div class=step><span class=k>Now — IS:</span> expense −${X} → NI <span class=num>−${fmt(X*.75)}</span>.</div><div class=step><span class=k>CFS:</span> NI −${fmt(X*.75)}, accrued liability +${X} is a source → CFO <span class=num>+${fmt(X*.25)}</span>.</div><div class=step><span class=k>BS:</span> accrued liabilities +${X}, cash +${fmt(X*.25)}; RE −${fmt(X*.75)}.</div><div class=step><span class=k>At payment:</span> no IS impact; CFO −${X} as the accrual unwinds; cash −${X}, liability gone.</div>`}}},
+{id:"k13",name:"Prepaid expense X",gen(){const X=xN();return{q:`Company pays <b>$${X}</b> cash today for next year's insurance. Statements at payment, then as it's used. Tax 25%.`,
+a:`<div class=step><span class=k>At payment — IS:</span> nothing yet.</div><div class=step><span class=k>CFS:</span> prepaid asset +${X} is a use of cash → CFO −${X}.</div><div class=step><span class=k>BS:</span> cash −${X}, prepaid asset +${X}. Balances, no equity change.</div><div class=step><span class=k>As used:</span> expense flows −${X} over the coverage period → NI −${fmt(X*.75)} cumulatively; prepaid unwinds to 0; the unwind is a CFO source offsetting the earlier outflow.</div>`}}},
+{id:"k14",name:"PIK interest X",gen(){const X=pick([10,20,40]);return{q:`Company has <b>$${X}</b> of PIK (paid-in-kind) interest this year. Tax 25%. All three statements.`,
+a:`<div class=step><span class=k>IS:</span> interest expense −${X} → NI <span class=num>−${fmt(X*.75)}</span>.</div><div class=step><span class=k>CFS:</span> add back +${X} non-cash → CFO <span class=num>+${fmt(X*.25)}</span>.</div><div class=step><span class=k>BS:</span> debt GROWS +${X} (interest accrues to principal); cash +${fmt(X*.25)}; RE −${fmt(X*.75)}.</div><div class=tip><b>Flag:</b> earnings hit today, cash preserved, bigger claim at maturity — say where the debt balance goes and you're ahead of most candidates.</div>`}}},
+{id:"k15",name:"AR write-off X",gen(){const X=xN();return{q:`A customer defaults; the company writes off <b>$${X}</b> of receivables (no prior reserve). Tax 25%. All three statements.`,
+a:`<div class=step><span class=k>IS:</span> bad debt expense −${X} → NI <span class=num>−${fmt(X*.75)}</span>.</div><div class=step><span class=k>CFS:</span> NI −${fmt(X*.75)}; AR falling ${X} is a source → CFO <span class=num>+${fmt(X*.25)}</span>.</div><div class=step><span class=k>BS:</span> AR −${X}, cash +${fmt(X*.25)}; RE −${fmt(X*.75)}.</div><div class=tip><b>Flag:</b> in practice an allowance was likely reserved earlier (CECL) — the write-off then hits the reserve, not the IS. Mentioning that = bonus points.</div>`}}},
+{id:"k16",name:"Buy inventory, then sell 2X",gen(){const X=pick([50,100,200]);return{q:`Company buys <b>$${X}</b> inventory with cash, then next quarter sells it all for <b>$${2*X}</b> cash. Tax 25%. Both stages.`,
+a:`<div class=step><span class=k>Purchase — IS:</span> nothing. <span class=k>CFS:</span> inventory +${X} = CFO −${X}. <span class=k>BS:</span> cash −${X}, inventory +${X}.</div><div class=step><span class=k>Sale — IS:</span> revenue ${2*X}, COGS ${X} → pre-tax ${X} → NI <span class=num>+${fmt(X*.75)}</span>.</div><div class=step><span class=k>CFS:</span> NI +${fmt(X*.75)}, inventory −${X} is a source +${X} → CFO <span class=num>+${fmt(X*1.75)}</span>.</div><div class=step><span class=k>BS:</span> cumulative: cash +${fmt(X*.75)}, inventory 0, RE +${fmt(X*.75)}.</div>`}}},
+{id:"k17",name:"Capitalize vs expense X",gen(){const X=pick([100,200]);return{q:`Two identical companies spend <b>$${X}</b> on software development. A expenses it; B capitalizes and amortizes over 5 years. Compare year-1 statements. Tax 25%.`,
+a:`<div class=step><span class=k>A (expense):</span> NI −${fmt(X*.75)}; CFO reflects the full hit (cash −${fmt(X*.75)} after tax shield).</div><div class=step><span class=k>B (capitalize):</span> only ${fmt(X/5)} amortization hits IS → NI −${fmt(X/5*.75)}; the ${X} sits in INVESTING, so CFO looks far stronger.</div><div class=step><span class=k>Same economics, different optics:</span> B shows higher NI, higher CFO, higher assets, higher EBITDA. Over 5 years it converges.</div><div class=tip><b>Flag:</b> aggressive capitalization is a classic earnings-quality red flag — always check what peers do.</div>`}}},
+{id:"k18",name:"DTL from accelerated tax depreciation",gen(){const X=pick([40,100,200]);return{q:`Book depreciation is <b>$${X}</b> but tax depreciation is <b>$${2*X}</b> this year (accelerated). Tax rate 25%. What happens across the statements?`,
+a:`<div class=step><span class=k>IS (book):</span> shows depreciation ${X} and BOOK tax expense on that basis — unchanged by the tax-return difference.</div><div class=step><span class=k>Cash taxes:</span> lower by (${2*X}−${X}) × 25% = <span class=num>${fmt(X*.25)}</span> → a deferred tax liability increases by ${fmt(X*.25)}.</div><div class=step><span class=k>CFS:</span> DTL increase +${fmt(X*.25)} is a non-cash source → CFO up ${fmt(X*.25)} vs book NI.</div><div class=step><span class=k>BS:</span> cash +${fmt(X*.25)}, DTL +${fmt(X*.25)}. Later, when tax depreciation runs out, the DTL unwinds and cash taxes exceed book.</div>`}}},
+{id:"k19",name:"NOL shields income X",gen(){const X=pick([100,200,400]);return{q:`Company earns <b>$${X}</b> pre-tax and uses NOL carryforwards to fully offset taxable income (25% rate, DTA was on the books). All three statements.`,
+a:`<div class=step><span class=k>IS:</span> still shows tax EXPENSE of ${fmt(X*.25)} (book provision) → NI +${fmt(X*.75)} — the P&L looks normal.</div><div class=step><span class=k>Cash:</span> no cash tax paid; the DTA decreases by ${fmt(X*.25)} instead.</div><div class=step><span class=k>CFS:</span> DTA decline +${fmt(X*.25)} is a non-cash source → CFO = ${fmt(X*.75)} + ${fmt(X*.25)} = <span class=num>+${X}</span>.</div><div class=step><span class=k>BS:</span> cash +${X}, DTA −${fmt(X*.25)}, RE +${fmt(X*.75)}. Balances.</div><div class=tip><b>Flag:</b> NOLs don't change book earnings — they convert tax expense into cash savings. And in M&A, Section 382 caps how fast a buyer can use them.</div>`}}},
+];
+</script>
+<script>
+"use strict";
+/* ============ KEYBOARD DISPATCH ============ */
+window.KB={};
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.code==="Space"||e.code==="Enter"){e.preventDefault(); KB.space&&KB.space();}
+  if(e.key>="1"&&e.key<="3"&&KB.grade)KB.grade(+e.key);
+});
+function gradeRow(cb){return `<div class="grade" id="grd"><button class="ghost gD" onclick="(${cb})(1)">1 · Missed it</button><button class="ghost gN" onclick="(${cb})(2)">2 · Shaky</button><button class="ghost gA" onclick="(${cb})(3)">3 · Solid</button></div>`}
+
+/* ============ A/D DOJO ============ */
+let AD=null;
+function genAD(){
+  const EPSa=pick([2,2.5,3,4,5]), PEa=pick([10,12,15,18,20,25]);
+  const Pa=EPSa*PEa, Sa=pick([100,200,400,500]);
+  const NIa=EPSa*Sa;
+  const NIt=Math.round(NIa*pick([.1,.2,.25,.5]));
+  const PEp=pick([8,10,12,15,18,20,25,30]);
+  const EPP=NIt*PEp;
+  const mix=pick([{s:1,c:0,d:0,l:"100% stock"},{s:0,c:1,d:0,l:"100% cash on hand"},{s:0,c:0,d:1,l:"100% new debt"},{s:.5,c:0,d:.5,l:"50% stock / 50% debt"},{s:.5,c:.5,d:0,l:"50% stock / 50% cash"},{s:0,c:.5,d:.5,l:"50% cash / 50% debt"}]);
+  const rc=.04, rd=pick([.06,.07,.08]);
+  const syn=Math.random()<.4?Math.round(NIt*pick([.1,.2])):0;
+  const newSh=EPP*mix.s/Pa;
+  const fin=EPP*mix.d*rd+EPP*mix.c*rc;
+  const PFNI=NIa+NIt+(syn-fin)*(1-T);
+  const PFEPS=PFNI/(Sa+newSh);
+  const acc=(PFEPS/EPSa-1)*100;
+  const yieldT=100/PEp;
+  const blend=(mix.s*(100/PEa)+mix.c*rc*100*(1-T)+mix.d*rd*100*(1-T));
+  return {EPSa,PEa,Pa,Sa,NIa,NIt,PEp,EPP,mix,rc,rd,syn,newSh,fin,PFNI,PFEPS,acc,yieldT,blend};
+}
+function renderAD(){
+  AD=genAD(); const d=AD;
+  $("ad").innerHTML=`<div class="card">
+  <h2>Accretion / Dilution Dojo <span class="pill p-ma">generative</span></h2>
+  <div class="prog">Fresh numbers every rep — call the direction from the yield-vs-cost engine, then check magnitude.</div>
+  <div class="scen">
+    <b>Acquirer:</b> EPS $${fmt(d.EPSa)} · P/E ${d.PEa}x · share price $${fmt(d.Pa)} · ${d.Sa}M shares · net income $${fmt(d.NIa)}M<br>
+    <b>Target:</b> net income $${fmt(d.NIt)}M · price paid ${d.PEp}x earnings (equity purchase price $${fmt(d.EPP)}M)<br>
+    <b>Financing:</b> ${d.mix.l}${d.mix.d?` · debt at ${(d.rd*100).toFixed(0)}% pre-tax`:""}${d.mix.c?` · cash currently yields ${(d.rc*100).toFixed(0)}%`:""}<br>
+    <b>Synergies:</b> ${d.syn?`$${d.syn}M pre-tax`:"none"} · <b>Tax rate:</b> 25%
+  </div>
+  <div class="qbox">Accretive, dilutive, or roughly neutral (±1%) — and estimate the %?</div>
+  <div class="btnrow" id="adBtns">
+    <button class="ghost gA" onclick="adAnswer('A')">Accretive</button>
+    <button class="ghost gN" onclick="adAnswer('N')">~Neutral (±1%)</button>
+    <button class="ghost gD" onclick="adAnswer('D')">Dilutive</button>
+  </div>
+  <div id="adVerdict"></div>
+  <div class="ans" id="adAns"></div>
+  <div class="grade" id="adGrade">
+    <button class="ghost gD" onclick="adGrade(0)">Missed / off</button>
+    <button class="ghost gA" onclick="adGrade(1)">Nailed it</button>
+  </div>
+  <div class="kbd"><b>Space</b> next drill after grading</div>
+  </div>`;
+  KB={space:()=>{if($("adAns").classList.contains("show"))renderAD()}};
+}
+function adAnswer(g){
+  const d=AD; const truth=Math.abs(d.acc)<=1?"N":(d.acc>0?"A":"D");
+  const ok=g===truth;
+  $("adVerdict").innerHTML=`<p class="${ok?'ok':'bad'}">${ok?"Correct":"Not quite"} — actual: <b>${pc(d.acc)}</b> ${d.acc>1?"accretive":d.acc<-1?"dilutive":"~neutral"}.</p>`;
+  const A=$("adAns");
+  A.innerHTML=`
+  <div class=step><span class=k>1 · Offer:</span> equity purchase price = $${fmt(d.NIt)}M × ${d.PEp}x = <span class=num>$${fmt(d.EPP)}M</span></div>
+  ${d.mix.s?`<div class=step><span class=k>2 · New shares:</span> $${fmt(d.EPP*d.mix.s)}M stock ÷ $${fmt(d.Pa)} = <span class=num>${fmt(d.newSh)}M shares</span></div>`:""}
+  ${d.fin?`<div class=step><span class=k>${d.mix.s?3:2} · Financing cost:</span> ${d.mix.d?`debt interest $${fmt(d.EPP*d.mix.d)}M × ${(d.rd*100).toFixed(0)}% = $${fmt(d.EPP*d.mix.d*d.rd)}M`:""}${d.mix.d&&d.mix.c?" + ":""}${d.mix.c?`foregone interest $${fmt(d.EPP*d.mix.c)}M × ${(d.rc*100).toFixed(0)}% = $${fmt(d.EPP*d.mix.c*d.rc)}M`:""} → after-tax <span class=num>−$${fmt(d.fin*(1-T))}M</span></div>`:""}
+  <div class=step><span class=k>Pro forma NI:</span> $${fmt(d.NIa)} + $${fmt(d.NIt)}${d.syn?` + syn $${fmt(d.syn*(1-T))} a.t.`:""}${d.fin?` − $${fmt(d.fin*(1-T))}`:""} = <span class=num>$${fmt(d.PFNI)}M</span></div>
+  <div class=step><span class=k>Pro forma EPS:</span> $${fmt(d.PFNI)} ÷ ${fmt(d.Sa+d.newSh)}M sh = <span class=num>$${fmt(d.PFEPS)}</span> vs $${fmt(d.EPSa)} → <span class=num>${pc(d.acc)}</span></div>
+  <div class=tip><b>Shortcut check:</b> target earnings yield = 1÷${d.PEp} = <b>${d.yieldT.toFixed(1)}%</b> vs blended after-tax financing cost ≈ <b>${d.blend.toFixed(1)}%</b> ${d.mix.s?`(stock leg costs the acquirer's own yield, 1÷${d.PEa} = ${(100/d.PEa).toFixed(1)}%)`:""}. Yield ${d.yieldT>d.blend?">":"<"} cost → ${d.yieldT>d.blend?"accretive":"dilutive"} before synergies.</div>`;
+  A.classList.add("show");
+  $("adGrade").classList.add("show");
+  $("adBtns").querySelectorAll("button").forEach(b=>b.disabled=true);
+  AD._dirOk=ok;
+}
+function adGrade(ok){gradeSkill("g_ad",ok&&AD._dirOk?1:0); renderAD();}
+
+/* ============ M&A MATH SPRINT ============ */
+let MM={score:0,n:0,timer:null,left:90,cur:null};
+function fixAcc(p,o){ // cockpit-consistent: acquirer NI $1,000M, 400M sh, EPS $2.50
+ const m=Object.assign({},p,o);
+ const Pa=2.5*m.PEa, PEpaid=m.PEt*(1+m.prem/100), EPP=m.NIt*PEpaid;
+ const s=m.stk/100, newSh=EPP*s/Pa, debtI=EPP*(1-s)*m.rd/100;
+ const PFNI=1000+m.NIt+(1-T)*((m.syn||0)-debtI);
+ return (PFNI/(400+newSh)/2.5-1)*100;
+}
+const MMGENS={
+  fix(){
+    let p,syn,accs,flips,tries=0;
+    do{
+      p={PEa:pick([10,12,14,16,18]),NIt:pick([200,300,400,500]),PEt:pick([14,16,18,20,22]),prem:pick([25,30,35,40]),stk:pick([50,60,75,100]),rd:pick([6,7,8]),syn:0};
+      syn=Math.round(p.NIt*pick([.08,.10,.12]));
+      accs={base:fixAcc(p,{}),fin:fixAcc(p,{stk:0}),prem:fixAcc(p,{prem:10}),syn:fixAcc(p,{syn})};
+      flips=[["financing",accs.fin],["premium",accs.prem],["synergies",accs.syn]].filter(x=>x[1]>0.3);
+      tries++;
+    }while(!(accs.base<-0.5&&flips.length===1)&&tries<500);
+    const single=flips.length===1;
+    const ranked=[["financing",accs.fin],["premium",accs.prem],["synergies",accs.syn]].sort((a,b)=>b[1]-a[1]);
+    const ans=single?flips[0][0]:ranked[0][0];
+    const mixL=p.stk===100?"100% stock":p.stk+"% stock / "+(100-p.stk)+"% debt at "+p.rd+"%";
+    const preset=`MCPRE={mcPEa:${p.PEa},mcNIt:${p.NIt},mcPEt:${p.PEt},mcPrem:${p.prem},mcStk:${p.stk},mcDbt:100,mcRd:${p.rd},mcRc:4,mcSyn:0,mcAm:0};show("mc")`;
+    const row=(n,l,v)=>`<div class=step><span class=k>${n} · ${l}:</span> pro forma accretion goes to <span class=num>${pc(v)}</span> ${v>0.3?"— <b>flips it</b>":"— still dilutive"}</div>`;
+    return {sk:"g_fix",txt:true,ans,tol:0,
+    q:`Same acquirer as the Cockpit (EPS $2.50 · $1,000M NI · 400M shares). Deal as struck: target NI <b>$${p.NIt}M</b> · unaffected <b>${p.PEt}x</b> · premium <b>${p.prem}%</b> (pays ${f1(p.PEt*(1+p.prem/100))}x) · <b>${mixL}</b> · tax 25%. It's <b>${pc(accs.base)} dilutive</b>. ${single?"Which SINGLE lever flips it accretive":"No single lever flips it — which one helps MOST"}? (type: <b>financing</b> = swap all stock to ${p.rd}% debt · <b>premium</b> = cut to 10% · <b>synergies</b> = $${syn}M pre-tax)`,
+    steps:row(1,"Financing — all-debt at "+p.rd+"% ("+f1(p.rd*(1-T))+"% after-tax) vs yield bought "+f1(100/(p.PEt*(1+p.prem/100)))+"%",accs.fin)
+     +row(2,"Premium — cut "+p.prem+"% → 10%, so you pay "+f1(p.PEt*1.1)+"x instead of "+f1(p.PEt*(1+p.prem/100))+"x",accs.prem)
+     +row(3,"Synergies — $"+syn+"M pre-tax adds $"+f1(syn*(1-T))+"M after-tax NI, zero new shares",accs.syn)
+     +`<div class=tip><b>The engine:</b> every lever attacks a different side of yield-vs-cost — financing lowers the cost of the money, premium raises the yield you buy, synergies raise the earnings bought. Say which side you're moving and why before you touch a model.</div>
+      <div class=btnrow><button class="ghost" onclick='${preset}'>Open this exact deal in the Cockpit →</button></div>`};
+  },
+  gw(){const EPP=pick([500,800,1000,1200]);const BV=EPP*pick([.3,.4,.5]);const WU=pick([50,100,200]);const IN=pick([0,50,100]);
+    const DTL=(WU+IN)*T; const ans=EPP-BV-WU-IN+DTL;
+    return {sk:"g_gw",q:`Equity purchase price <b>$${EPP}M</b> · target book equity <b>$${fmt(BV)}M</b> · PP&E write-up <b>$${WU}M</b>${IN?` · new intangibles <b>$${IN}M</b>`:""} · tax 25%. <b>Goodwill created?</b> ($M)`,ans,tol:2,
+    steps:`<div class=step>DTL = (${WU}${IN?`+${IN}`:""}) × 25% = <span class=num>$${fmt(DTL)}M</span></div><div class=step>Goodwill = ${EPP} − ${fmt(BV)} − ${WU}${IN?` − ${IN}`:""} + ${fmt(DTL)} = <span class=num>$${fmt(ans)}M</span></div><div class=tip><b>Engine:</b> price − book − write-ups + DTL. The DTL adds back because it's a new liability the balance sheet must offset.</div>`}},
+  er(){const Pa=pick([40,50,60,80,100]);const Pt=pick([20,25,30,40]);const pr=pick([.2,.25,.3,.4]);
+    const offer=Pt*(1+pr); const er=offer/Pa;
+    return {sk:"g_er",q:`Acquirer trades at <b>$${Pa}</b>; target at <b>$${Pt}</b>; all-stock offer at a <b>${pr*100}% premium</b>. <b>Exchange ratio?</b> (shares per target share, 2 decimals)`,ans:er,tol:.011,
+    steps:`<div class=step>Offer per share = $${Pt} × ${1+pr} = <span class=num>$${fmt(offer)}</span></div><div class=step>Exchange ratio = ${fmt(offer)} ÷ ${Pa} = <span class=num>${er.toFixed(3)}x</span></div><div class=tip><b>Follow-up they'll ask:</b> fixed ratio → target bears acquirer price risk to close.</div>`}},
+  own(){const Sa=pick([200,400,500]);const St=pick([50,100,200]);const er=pick([.5,.75,1,1.25]);
+    const ns=St*er; const own=ns/(Sa+ns)*100;
+    return {sk:"g_er",q:`Acquirer has <b>${Sa}M</b> shares; target <b>${St}M</b>; exchange ratio <b>${er}x</b>. <b>Target shareholders' pro forma ownership?</b> (%)`,ans:own,tol:.6,
+    steps:`<div class=step>New shares = ${St}M × ${er} = <span class=num>${fmt(ns)}M</span></div><div class=step>Ownership = ${fmt(ns)} ÷ (${Sa} + ${fmt(ns)}) = <span class=num>${own.toFixed(1)}%</span></div><div class=tip><b>Check it against contribution:</b> if they contribute more NI% than this, the ratio favors the acquirer.</div>`}},
+  prem(){const Pt=pick([20,25,40,50]);const offer=Pt*pick([1.2,1.25,1.3,1.4,1.5]);
+    const ans=(offer/Pt-1)*100;
+    return {sk:"g_prem",q:`Target's unaffected price <b>$${Pt}</b>; offer <b>$${fmt(offer)}</b>. <b>Premium?</b> (%)`,ans,tol:.6,
+    steps:`<div class=step>${fmt(offer)} ÷ ${Pt} − 1 = <span class=num>${ans.toFixed(0)}%</span></div><div class=tip><b>Context:</b> typical control premiums 20-40%; measure vs UNAFFECTED price (pre-leak), often a 30-day VWAP.</div>`}},
+  fin(){const PEa=pick([10,12,15,20,25]);const rd=pick([.05,.06,.08,.09]);const rc=.04;
+    const cS=100/PEa, cD=rd*100*(1-T), cC=rc*100*(1-T);
+    const best=Math.min(cS,cD,cC); const ans=best===cC?"Cash":best===cD?"Debt":"Stock";
+    return {sk:"g_fin",q:`Acquirer P/E <b>${PEa}x</b> · debt costs <b>${(rd*100).toFixed(0)}%</b> pre-tax · cash earns <b>4%</b> · tax 25%. <b>Which financing is MOST accretive?</b> (type: cash / debt / stock)`,ans,tol:0,txt:true,
+    steps:`<div class=step>After-tax costs — cash: 4% × 0.75 = <span class=num>${cC.toFixed(1)}%</span> · debt: ${(rd*100).toFixed(0)}% × 0.75 = <span class=num>${cD.toFixed(1)}%</span> · stock: 1÷${PEa} = <span class=num>${cS.toFixed(1)}%</span></div><div class=step>Cheapest source wins → <span class=num>${ans}</span></div><div class=tip><b>Engine:</b> every financing leg is a cost of capital; compare each to the target's earnings yield.</div>`}},
+  be(){let d; do{d=genAD()}while(d.acc>=-0.5||d.syn>0);
+    const gap=d.EPSa*(d.Sa+d.newSh)-d.PFNI; const ans=gap/(1-T);
+    return {sk:"g_be",q:`Deal is dilutive: acquirer EPS $${fmt(d.EPSa)}, pro forma NI $${fmt(d.PFNI)}M on ${fmt(d.Sa+d.newSh)}M shares. <b>Pre-tax synergies needed to break even?</b> ($M)`,ans,tol:Math.max(2,ans*.05),
+    steps:`<div class=step>NI needed = $${fmt(d.EPSa)} × ${fmt(d.Sa+d.newSh)}M = <span class=num>$${fmt(d.EPSa*(d.Sa+d.newSh))}M</span></div><div class=step>After-tax gap = ${fmt(d.EPSa*(d.Sa+d.newSh))} − ${fmt(d.PFNI)} = <span class=num>$${fmt(gap)}M</span></div><div class=step>Pre-tax = ${fmt(gap)} ÷ 0.75 = <span class=num>$${fmt(ans)}M</span></div><div class=tip><b>Credibility test:</b> compare this to ~2-5% of the target's cost base. Bigger = the deal math is leaning on hope.</div>`}},
+};
+function renderMM(fresh){
+  if(fresh){MM.score=0;MM.n=0}
+  clearInterval(MM.timer); MM.left=90;
+  MM.cur=MMGENS[pick(Object.keys(MMGENS))]();
+  $("mm").innerHTML=`<div class="card">
+  <h2>M&A Math Sprint <span class="pill p-ma">generative · timed</span></h2>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div class="prog">Session: <b>${MM.score}/${MM.n}</b></div>
+    <div class="timer" id="mmT">1:30</div>
+  </div>
+  <div class="qbox" style="margin-top:10px">${MM.cur.q}</div>
+  <div class="btnrow">
+    <input id="mmIn" type="${MM.cur.txt?"text":"number"}" step="any" placeholder="${MM.cur.txt?"answer":"number"}" autocomplete="off">
+    <button class="act" onclick="mmCheck()">Check</button>
+    <button class="ghost" onclick="mmReveal(false)">Give up</button>
+  </div>
+  <div id="mmV"></div>
+  <div class="ans" id="mmAns"></div>
+  <div class="kbd"><b>Enter</b> in the box checks · <b>Space</b> next after reveal</div>
+  </div>`;
+  const inp=$("mmIn"); inp.focus();
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();mmCheck()}});
+  MM.timer=setInterval(()=>{MM.left--;const t=$("mmT");if(!t){clearInterval(MM.timer);return}
+    t.textContent=Math.floor(MM.left/60)+":"+String(MM.left%60).padStart(2,"0");
+    if(MM.left<=15)t.classList.add("low");
+    if(MM.left<=0){clearInterval(MM.timer);mmReveal(false)}},1000);
+  KB={space:()=>{if($("mmAns").classList.contains("show"))renderMM(false)}};
+}
+function mmCheck(){
+  const c=MM.cur; const v=$("mmIn").value.trim(); if(v==="")return;
+  let ok;
+  if(c.txt){ok=v.toLowerCase().startsWith(c.ans.toLowerCase().slice(0,4).toLowerCase())||v.toLowerCase()===c.ans.toLowerCase()}
+  else ok=Math.abs(parseFloat(v)-c.ans)<=c.tol;
+  mmReveal(ok);
+}
+function mmReveal(ok){
+  clearInterval(MM.timer);
+  const c=MM.cur; MM.n++; if(ok)MM.score++;
+  gradeSkill(c.sk,ok?1:0);
+  $("mmV").innerHTML=`<p class="${ok?'ok':'bad'}">${ok?"Correct.":"Answer: "+(c.txt?c.ans:fmt(c.ans))}</p>`;
+  const A=$("mmAns"); A.innerHTML=c.steps; A.classList.add("show");
+}
+
+/* ============ EV BRIDGE BUILDER ============ */
+let EV=null;
+function genEV(){
+  const cash=pick([50,100,200,250]), debt=pick([0,100,200,400,500]);
+  const pref=pick([0,0,0,50,100]), nci=pick([0,0,0,50,150]);
+  const eq=pick([500,800,1000,1500,2000]);
+  const ev=eq+debt+pref+nci-cash;
+  const dir=Math.random()<.5?"toEV":"toEq";
+  return {cash,debt,pref,nci,eq,ev,dir};
+}
+function renderEV(){
+  EV=genEV(); const d=EV;
+  const comps=[["Debt",d.debt],["Preferred",d.pref],["NCI",d.nci],["Cash",d.cash]].filter(c=>c[1]>0||c[0]==="Cash"||c[0]==="Debt");
+  const given=d.dir==="toEV"?`Equity value <b>$${d.eq}M</b>`:`Enterprise value <b>$${d.ev}M</b>`;
+  const ask=d.dir==="toEV"?"Enterprise Value":"Equity Value";
+  $("ev").innerHTML=`<div class="card">
+  <h2>EV ⇄ Equity Bridge <span class="pill p-val">generative</span></h2>
+  <div class="scen">${given} · ${comps.map(c=>`${c[0]} <b>$${c[1]}M</b>`).join(" · ")}</div>
+  <div class="qbox">${ask}? ($M)</div>
+  <div class="btnrow"><input id="evIn" type="number" step="any" autocomplete="off"><button class="act" onclick="evCheck()">Check</button></div>
+  <div id="evV"></div><div class="ans" id="evAns"></div>
+  <div class="kbd"><b>Enter</b> checks · <b>Space</b> next after reveal</div></div>`;
+  const inp=$("evIn"); inp.focus();
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();evCheck()}});
+  KB={space:()=>{if($("evAns").classList.contains("show"))renderEV()}};
+}
+function evCheck(){
+  const d=EV; const v=parseFloat($("evIn").value); if(isNaN(v))return;
+  const ans=d.dir==="toEV"?d.ev:d.eq;
+  const ok=Math.abs(v-ans)<=1;
+  gradeSkill("g_ev",ok?1:0);
+  $("evV").innerHTML=`<p class="${ok?'ok':'bad'}">${ok?"Correct.":"Answer: $"+fmt(ans)+"M"}</p>`;
+  const max=Math.max(d.eq,d.ev)+d.cash;
+  const bars=[["Equity",d.eq,"#89A9CF"],["+ Debt",d.debt,"#8F94A6"],["+ Pref",d.pref,"#8F94A6"],["+ NCI",d.nci,"#8F94A6"],["− Cash",-d.cash,"#E5695E"],["= EV",d.ev,"#D4A94F"]].filter(b=>b[1]!==0||b[0]==="Equity"||b[0]==="= EV");
+  $("evAns").innerHTML=`<div class=step>EV = Equity + Debt + Preferred + NCI − Cash → ${d.eq} ${d.debt?`+ ${d.debt}`:""} ${d.pref?`+ ${d.pref}`:""} ${d.nci?`+ ${d.nci}`:""} − ${d.cash} = <span class=num>$${fmt(d.ev)}M</span></div>
+  <div class="brg">${bars.map(b=>`<div class=col><div class=vv>${b[1]<0?"−":""}$${fmt(Math.abs(b[1]))}</div><div class=blk style="height:${Math.max(4,Math.abs(b[1])/max*100)}px;background:${b[2]}"></div><div class=lab>${b[0]}</div></div>`).join("")}</div>
+  <div class=tip><b>Why each piece:</b> add every non-common claim on the operations (debt, prefs, the NCI slice consolidation drags in); strip non-operating assets (cash). EV pairs with EBITDA/EBIT; equity value pairs with net income.</div>`;
+  $("evAns").classList.add("show");
+}
+
+/* ============ CASCADE ============ */
+let CAS=null;
+function renderCas(){
+  const due=CASC.filter(c=>{const it=S.items[c.id];return it&&it.due&&it.due<=today()});
+  const unseen=CASC.filter(c=>!S.items[c.id]);
+  const pool=due.length?due:(unseen.length?unseen:CASC);
+  const tpl=pick(pool); CAS=tpl; const d=tpl.gen();
+  $("cas").innerHTML=`<div class="card">
+  <h2>Three-Statement Cascade <span class="pill p-acct">generative</span></h2>
+  <div class="prog">${tpl.name} · answer OUT LOUD in full sentences before revealing — verbal fluency is the drill</div>
+  <div class="scen">${d.q}</div>
+  <div class="btnrow"><button class="act" onclick="casReveal()">Reveal walkthrough</button></div>
+  <div class="ans" id="casAns">${d.a}</div>
+  <div class="grade" id="casGrade">
+    <button class="ghost gD" onclick="casGrade(1)">1 · Missed it</button>
+    <button class="ghost gN" onclick="casGrade(2)">2 · Shaky</button>
+    <button class="ghost gA" onclick="casGrade(3)">3 · Solid</button>
+  </div>
+  <div class="kbd"><b>Space</b> reveal · <b>1/2/3</b> grade — grading schedules this scenario's next appearance</div></div>`;
+  KB={space:()=>{if(!$("casAns").classList.contains("show"))casReveal()},grade:g=>{if($("casAns").classList.contains("show"))casGrade(g)}};
+}
+function casReveal(){$("casAns").classList.add("show");$("casGrade").classList.add("show")}
+function casGrade(g){gradeItem(CAS.id,g); renderCas();}
+</script>
+<script>
+"use strict";
+/* ============ PLAYGROUND SHARED ============ */
+function pgS(){S.pg=S.pg||{}; return S.pg}
+function pgDone(k){const p=pgS(); if(!p[k]){p[k]=today(); save(); return true} return false}
+let toastT;
+function toast(m){const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2800)}
+function sld(id,lab,min,max,step,val,fn){return `<div class="sl"><div class="sl-h"><span>${lab}</span><b id="${id}v"></b></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" oninput="${fn}()"></div>`}
+const sv=id=>parseFloat($(id).value);
+const setv=(id,t)=>{$(id+"v").textContent=t};
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+const CHALS={
+mc:[["mc1","Cheap currency","all-stock, zero synergies, still accretive — feel why high-P/E acquirers shop with shares."],
+["mc2","Pay up and survive","pay a 40%+ premium and keep the deal accretive. Notice what you had to reach for."],
+["mc3","Financing flip","build a deal that would be dilutive at 100% stock but is accretive with your cash/debt mix — synergies stay at zero."],
+["mc4","The trap","make it accretive while handing sellers MORE than the synergies are worth. EPS up, value down — say why out loud."],
+["mc5","Thread the needle","use synergies to land within ±0.15% of EPS-neutral — the breakeven calc, done on a slider."]],
+ppa:[["ppa1","Real assets, real basis","get goodwill under 25% of the price by finding value in write-ups and intangibles."],
+["ppa2","Bargain purchase","push goodwill negative and see what accounting does with a below-fair-value deal."],
+["ppa3","Structure matters","switch to an asset deal with $100M+ of step-ups — watch the DTL vanish and goodwill turn into a tax asset."]],
+dcf:[["dcf1","Earn the terminal","get terminal value below 65% of EV — extend the forecast until the explicit years do real work."],
+["dcf2","Break it","push terminal value above 85% of EV and read the diagnosis — this is the model interviewers smirk at."],
+["dcf3","Triangulate","in Gordon mode, land the implied exit multiple between 9.5x and 10.5x — growth and multiples are the same claim in different clothes."]],
+saw:[["saw1","Balance the beam","find the exchange ratio where ownership matches NI contribution within 0.7pt."],
+["saw2","Price of control","set a ratio implying a 25%+ premium — then say out loud who funds it and what Alpha must believe."]],
+};
+function chalHTML(mod){const p=pgS();return `<div class="panel"><h3 style="margin:0 0 4px">Challenges</h3>`+CHALS[mod].map(c=>`<div class="chal ${p[c[0]]?'done':''}" id="ch_${c[0]}"><div class="cbx">${p[c[0]]?'✓':''}</div><div><b>${c[1]}</b> — ${c[2]}</div></div>`).join("")+`</div>`}
+function chalHit(k){if(pgDone(k)){const c=CHALS[k.replace(/\d+$/,"")].find(x=>x[0]===k); const el=$("ch_"+k); if(el){el.classList.add("done"); el.querySelector(".cbx").textContent="✓"} toast("Challenge complete: "+(c?c[1]:k))}}
+function co(cls,html){return `<div class="callout co-${cls}">${html}</div>`}
+
+/* ============ MERGER COCKPIT ============ */
+const MCB={NIa:1000,Sa:400,EPSa:2.5};
+let MCPRE=null;
+function renderMC(){
+ $("mc").innerHTML=`<div class="card">
+ <h2>Merger Model Cockpit <span class="pill p-ma">playground</span></h2>
+ <div class="prog">Drag anything — the whole model recomputes live. Acquirer is fixed: <b>$1,000M net income · 400M shares · EPS $2.50</b>. Tax 25%. Say each verdict out loud before reading the callouts.</div>
+ <div class="pg">
+  <div>
+   <div class="panel">
+    ${sld("mcPEa","Acquirer P/E",8,30,0.5,18,"updMC")}
+    ${sld("mcNIt","Target net income ($M)",100,800,25,300,"updMC")}
+    ${sld("mcPEt","Target unaffected P/E",8,30,0.5,14,"updMC")}
+    ${sld("mcPrem","Control premium",0,60,1,25,"updMC")}
+    ${sld("mcStk","% stock consideration",0,100,5,50,"updMC")}
+    ${sld("mcDbt","Debt share of the cash leg",0,100,5,50,"updMC")}
+    ${sld("mcRd","Cost of new debt (pre-tax)",3,10,0.25,6,"updMC")}
+    ${sld("mcRc","Yield on cash used",1,6,0.25,4,"updMC")}
+    ${sld("mcSyn","Pre-tax synergies ($M)",0,400,10,0,"updMC")}
+    ${sld("mcAm","New intangible amort ($M/yr)",0,150,5,0,"updMC")}
+   </div>
+   ${chalHTML("mc")}
+  </div>
+  <div>
+   <div class="panel"><div class="grid g3">
+     <div class="stat"><div class="v" id="mcAcc">—</div><div class="l">EPS accretion</div></div>
+     <div class="stat"><div class="v" id="mcPF">—</div><div class="l">pro forma EPS (vs $2.50)</div></div>
+     <div class="stat"><div class="v" id="mcEPP">—</div><div class="l">equity purchase price</div></div>
+   </div>
+   <div class="gauge"><div class="z"></div><div class="f" id="mcG"></div></div>
+   <div id="mcYld" style="font-size:12.5px;color:var(--dim);margin-top:4px"></div>
+   </div>
+   <div class="panel"><h3>EPS bridge — where every cent goes</h3><div class="wfall" id="mcW"></div></div>
+   <div class="panel"><h3>Financing mix &amp; pro forma ownership</h3>
+     <div class="hbar" id="mcFin"></div><div class="hbar" id="mcOwn"></div></div>
+   <div id="mcCO"></div>
+  </div>
+ </div></div>`;
+ if(MCPRE){Object.entries(MCPRE).forEach(([id,v])=>{const el=$(id);if(el)el.value=v}); MCPRE=null;}
+ updMC(); KB={};
+}
+function mcCalc(){
+ const PEa=sv("mcPEa"),NIt=sv("mcNIt"),PEt=sv("mcPEt"),prem=sv("mcPrem"),stk=sv("mcStk"),dsh=sv("mcDbt"),rd=sv("mcRd")/100,rc=sv("mcRc")/100,syn=sv("mcSyn"),am=sv("mcAm");
+ const Pa=MCB.EPSa*PEa, PEpaid=PEt*(1+prem/100), EPP=NIt*PEpaid;
+ const s=stk/100, d=(1-s)*dsh/100, c=(1-s)-d;
+ const newSh=EPP*s/Pa, debtI=EPP*d*rd, cashI=EPP*c*rc;
+ const PFNI=MCB.NIa+NIt+(1-T)*(syn-debtI-cashI-am);
+ const PFsh=MCB.Sa+newSh, PFEPS=PFNI/PFsh, acc=(PFEPS/MCB.EPSa-1)*100;
+ const yld=100/PEpaid, blend=(s*(1/PEa)+(d*rd+c*rc)*(1-T))*100;
+ const premD=NIt*PEt*prem/100, capSyn=(1-T)*syn*10;
+ return {PEa,NIt,PEt,prem,s,d,c,rd,rc,syn,am,Pa,PEpaid,EPP,newSh,debtI,cashI,PFNI,PFsh,PFEPS,acc,yld,blend,premD,capSyn};
+}
+function updMC(){
+ const m=mcCalc();
+ setv("mcPEa",m.PEa+"x  ·  $"+fmt(m.Pa)+"/sh"); setv("mcNIt","$"+fmt(m.NIt)+"M"); setv("mcPEt",m.PEt+"x");
+ setv("mcPrem",m.prem+"% → pays "+f1(m.PEpaid)+"x"); setv("mcStk",Math.round(m.s*100)+"%");
+ setv("mcDbt",Math.round(m.d*100)+"% debt / "+Math.round(m.c*100)+"% cash");
+ setv("mcRd",f1(m.rd*100)+"%"); setv("mcRc",f1(m.rc*100)+"%"); setv("mcSyn","$"+m.syn+"M"); setv("mcAm","$"+m.am+"M");
+ const A=$("mcAcc"); A.textContent=pc(m.acc); A.style.color=m.acc>1?"var(--grn)":m.acc<-1?"var(--red)":"var(--yel)";
+ $("mcPF").textContent="$"+fmt(m.PFEPS); $("mcEPP").textContent="$"+fmt(Math.round(m.EPP))+"M";
+ const g=$("mcG"), w=Math.min(50,Math.abs(m.acc)/15*50);
+ g.style.left=m.acc>=0?"50%":(50-w)+"%"; g.style.width=w+"%"; g.style.background=m.acc>=0?"var(--grn)":"var(--red)";
+ $("mcYld").innerHTML=`Earnings yield bought <b style="color:var(--gold)">${f1(m.yld)}%</b> (1 ÷ ${f1(m.PEpaid)}x paid) vs blended after-tax financing cost <b style="color:var(--acc)">${f1(m.blend)}%</b> → ${m.yld>m.blend?'<span class="ok">accretive</span>':'<span class="bad">dilutive</span>'} before synergies &amp; amortization. The whole game is that comparison.`;
+ /* waterfall */
+ const deltas=[["Share-count<br>dilution",MCB.NIa/m.PFsh-MCB.EPSa],["+ Target<br>earnings",m.NIt/m.PFsh],["− Financing<br>(after-tax)",-(1-T)*(m.debtI+m.cashI)/m.PFsh],["− Intangible<br>amort",-(1-T)*m.am/m.PFsh],["+ Synergies<br>(after-tax)",(1-T)*m.syn/m.PFsh]];
+ let run=MCB.EPSa, maxV=Math.max(MCB.EPSa,m.PFEPS);
+ const blocks=[{l:"Acquirer<br>standalone",b:0,h:MCB.EPSa,c:"#89A9CF",t:"$"+fmt(MCB.EPSa)}];
+ deltas.forEach(([l,dl])=>{const b=Math.min(run,run+dl); blocks.push({l,b,h:Math.abs(dl),c:dl>=0?"var(--grn)":"var(--red)",t:(dl>=0?"+":"−")+fmt(Math.abs(dl))}); run+=dl; maxV=Math.max(maxV,b+Math.abs(dl));});
+ blocks.push({l:"Pro forma<br>EPS",b:0,h:m.PFEPS,c:"#D4A94F",t:"$"+fmt(m.PFEPS)});
+ const H=162, px=v=>Math.max(0,v/maxV*H);
+ $("mcW").innerHTML=blocks.map(b=>`<div class="wcol"><div class="wstack"><div class="wval">${b.t}</div><div class="wblk" style="height:${Math.max(2,px(b.h))}px;margin-bottom:${px(b.b)}px;background:${b.c}"></div></div><div class="wlab">${b.l}</div></div>`).join("");
+ /* mix + ownership */
+ $("mcFin").innerHTML=[["Stock",m.s,"#89A9CF"],["Debt",m.d,"#E8B33C"],["Cash",m.c,"#8F94A6"]].map(([l,v,cc])=>v>0.001?`<div style="width:${v*100}%;background:${cc}">${v>0.12?l+" "+Math.round(v*100)+"%":""}</div>`:"").join("");
+ const ownT=m.newSh/m.PFsh*100;
+ $("mcOwn").innerHTML=m.newSh>0.01?`<div style="width:${100-ownT}%;background:#89A9CF">${100-ownT>18?"Acquirer holders "+f1(100-ownT)+"%":""}</div><div style="width:${ownT}%;background:#D4A94F">${ownT>14?"Target holders "+f1(ownT)+"%":""}</div>`:`<div style="width:100%;background:#2A2B36;color:#8F94A6">all cash/debt — no ownership given up</div>`;
+ /* callouts */
+ const cos=[];
+ if(m.prem>0){const good=m.capSyn>=m.premD;
+  cos.push(co(good?"g":"w",`<b>Premium vs synergies:</b> you're paying <b>$${fmt(Math.round(m.premD))}M</b> over the unaffected price. After-tax synergies capitalized at 10x ≈ <b>$${fmt(Math.round(m.capSyn))}M</b>. ${good?"Synergy value covers the premium — there's economic logic here.":"Sellers are capturing more than the synergies are worth — whoever wins the EPS math, they won the deal."}`));}
+ if(m.acc>1&&m.premD>m.capSyn&&m.prem>0) cos.push(co("r",`<b>Value-destroying accretion.</b> EPS is up ${f1(m.acc)}% but the premium exceeds any synergy value — cheap financing is flattering a bad trade. This is THE interview trap: accretion ≠ value creation.`));
+ if(m.s>0&&m.PEa<m.PEpaid) cos.push(co("w",`<b>Expensive currency:</b> your stock yields ${f1(100/m.PEa)}% (1÷${m.PEa}x) but you're buying earnings at a ${f1(m.yld)}% yield (${f1(m.PEpaid)}x paid) — the stock leg is dilutive on its own.`));
+ if(m.s>0&&m.PEa>m.PEpaid) cos.push(co("i",`<b>Cheap currency:</b> issuing at ${m.PEa}x to buy at ${f1(m.PEpaid)}x — every share issued brings in more earnings than it gives away. This is why frothy markets mint stock deals.`));
+ if(m.am>0) cos.push(co("i",`<b>Intangible amortization</b> is shaving ${fmt((1-T)*m.am/m.PFsh*100)}¢ off EPS but costs zero cash — exactly why acquirers pitch “cash EPS” when the GAAP number looks bad.`));
+ if(m.acc<-0.15){const need=m.syn+(MCB.EPSa*m.PFsh-m.PFNI)/(1-T);
+  cos.push(co("i",`<b>Breakeven synergies:</b> this deal needs <b>$${fmt(Math.round(need))}M</b> pre-tax (${f1(need/m.NIt*100)}% of target NI) to go EPS-neutral. Under a few percent of the target's cost base = credible; a big number = the math is leaning on hope.`));}
+ $("mcCO").innerHTML=cos.slice(0,4).join("");
+ /* challenges */
+ if(m.s===1&&m.syn===0&&m.acc>0.5) chalHit("mc1");
+ if(m.prem>=40&&m.acc>0.5) chalHit("mc2");
+ if(m.syn===0&&m.acc>0.5&&m.s<1){const asEPS=(MCB.NIa+m.NIt-(1-T)*m.am)/(MCB.Sa+m.EPP/m.Pa);
+  if((asEPS/MCB.EPSa-1)*100<-0.5) chalHit("mc3");}
+ if(m.syn>0&&m.acc>0.5&&m.prem>=15&&m.premD>m.capSyn) chalHit("mc4");
+ if(m.syn>0&&Math.abs(m.acc)<=0.15) chalHit("mc5");
+}
+
+/* ============ PPA / GOODWILL ALLOCATOR ============ */
+let PPA={mode:"stock"};
+function renderPPA(){
+ $("ppa").innerHTML=`<div class="card">
+ <h2>Purchase Price Allocator <span class="pill p-ma">playground</span></h2>
+ <div class="prog">Target's book equity is fixed at <b>$400M</b>. Split the price into what accounting can identify — and watch goodwill absorb whatever's left.</div>
+ <div class="pg">
+  <div><div class="panel">
+   ${sld("ppaP","Equity purchase price ($M)",400,2000,25,1000,"updPPA")}
+   ${sld("ppaWU","PP&E write-up ($M)",0,300,10,100,"updPPA")}
+   ${sld("ppaIn","New identifiable intangibles ($M)",0,500,10,150,"updPPA")}
+   ${sld("ppaTx","Tax rate",15,35,1,25,"updPPA")}
+   <div class="seg"><button id="ppaMS" onclick="PPA.mode='stock';updPPA()">Stock deal</button><button id="ppaMA" onclick="PPA.mode='asset';updPPA()">Asset deal / 338(h)(10)</button></div>
+  </div>${chalHTML("ppa")}</div>
+  <div>
+   <div class="panel">
+    <div style="font-size:12px;color:var(--dim);margin-bottom:3px">What you pay</div><div class="hbar" id="ppaBar1"></div>
+    <div style="font-size:12px;color:var(--dim);margin:9px 0 3px">Where the balance sheet puts it</div><div class="hbar" id="ppaBar2"></div>
+    <div id="ppaEq" style="font-size:12.5px;color:var(--dim);margin-top:8px"></div>
+   </div>
+   <div class="panel"><div class="grid g3">
+    <div class="stat"><div class="v" id="ppaGW">—</div><div class="l">goodwill</div></div>
+    <div class="stat"><div class="v" id="ppaDTL">—</div><div class="l">DTL created</div></div>
+    <div class="stat"><div class="v" id="ppaDrag">—</div><div class="l">yr-1 net income drag</div></div>
+   </div></div>
+   <div id="ppaCO"></div>
+  </div>
+ </div></div>`;
+ updPPA(); KB={};
+}
+function updPPA(){
+ const P=sv("ppaP"),WU=sv("ppaWU"),IN=sv("ppaIn"),tx=sv("ppaTx")/100,BV=400;
+ const stock=PPA.mode==="stock";
+ $("ppaMS").className=stock?"on":""; $("ppaMA").className=stock?"":"on";
+ const DTL=stock?(WU+IN)*tx:0;
+ const GW=P-BV-WU-IN+DTL;
+ setv("ppaP","$"+fmt(P)+"M ("+f1(P/BV)+"x book)"); setv("ppaWU","$"+WU+"M"); setv("ppaIn","$"+IN+"M"); setv("ppaTx",Math.round(tx*100)+"%");
+ const gwEl=$("ppaGW"); gwEl.textContent="$"+fmt(GW)+"M"; gwEl.style.color=GW<0?"var(--red)":GW/P>0.6?"var(--yel)":"var(--txt)";
+ $("ppaDTL").textContent=stock?"$"+fmt(DTL)+"M":"none";
+ const dragB=WU/10+IN/12;
+ $("ppaDrag").textContent="−$"+fmt(Math.round(dragB*(1-tx)*10)/10)+"M";
+ const tot=Math.max(P+DTL,BV+WU+IN)||1;
+ const seg=(v,cc,l,light)=>v>0?`<div style="width:${v/tot*100}%;background:${cc};${light?'color:#EDEBE4;':''}">${v/tot>0.11?l+" $"+fmt(Math.round(v)):""}</div>`:"";
+ $("ppaBar1").innerHTML=seg(P,"#89A9CF","Purchase price")+(DTL>0?seg(DTL,"#2A2B36","+ DTL",true):"");
+ $("ppaBar2").innerHTML=seg(BV,"#8F94A6","Book equity")+seg(WU,"#57C983","Write-ups")+seg(IN,"#A594D4","Intangibles")+(GW>0?seg(GW,"#D4A94F","Goodwill"):"");
+ $("ppaEq").innerHTML=GW>=0?`Book $${BV} + write-ups $${WU} + intangibles $${IN} + goodwill $${fmt(GW)} = price $${fmt(P)}${DTL>0?` <b>+ DTL $${fmt(DTL)}</b> — the DTL is a brand-new liability, so goodwill has to grow by the same amount for the balance sheet to balance. That's why the top bar is shorter than the bottom one.`:"."}`:`<span class="bad">Negative goodwill:</span> the price is $${fmt(-GW)}M below the fair value of net assets acquired — a bargain purchase. Accounting makes you re-check the valuations, then book the excess as a day-one GAIN on the income statement.`;
+ const cos=[];
+ if(stock&&WU+IN>0) cos.push(co("i",`<b>Why the DTL exists:</b> book basis stepped up $${WU+IN}M but tax basis didn't move — future book D&amp;A will exceed tax D&amp;A, so cash taxes will run <b>$${fmt(DTL)}M</b> higher over the assets' lives than the P&amp;L implies. DTL = write-ups × ${Math.round(tx*100)}%. It unwinds as the step-ups depreciate.`));
+ if(!stock){const shield=(WU/10+IN/12+Math.max(GW,0)/15)*tx;
+  cos.push(co("g",`<b>Asset-deal payoff:</b> tax basis steps up WITH book — no DTL — and goodwill amortizes over 15 years <b>for tax</b>. Cash tax shield ≈ <b>$${fmt(Math.round(shield*10)/10)}M/yr</b>. This is why buyers push for asset deals or a 338(h)(10), and often gross up the price to get one.`));}
+ if(GW>0&&GW/P>0.6) cos.push(co("w",`<b>Goodwill is ${Math.round(GW/P*100)}% of the price</b> — accounting can't attribute most of what you paid to anything identifiable. Translation for the board: you're paying for synergies, scarcity, or hope. Expect the impairment question in three years.`));
+ if(dragB>0) cos.push(co("i",`<b>The earnings drag is real:</b> $${f1(WU/10)}M/yr extra depreciation (10-yr life) + $${f1(IN/12)}M/yr intangible amortization (12-yr) = <b>$${fmt(Math.round(dragB*(1-tx)*10)/10)}M</b> off pro forma net income, every year. The PPA you negotiate today is the accretion you report for a decade.`));
+ $("ppaCO").innerHTML=cos.join("");
+ if(GW>0&&GW/P<0.25) chalHit("ppa1");
+ if(GW<0) chalHit("ppa2");
+ if(!stock&&WU+IN>=100) chalHit("ppa3");
+}
+
+/* ============ 3-STATEMENT FLOW ============ */
+const FL_IS=["Revenue","COGS / Opex","D&A","Interest expense","Gains / impairments","Pre-tax income","Taxes (25%)","Net income"];
+const FL_CF=["Net income","Non-cash add-backs","Working capital Δ","Cash from ops","Investing","Financing","Net Δ cash"];
+const FL_BS=["Cash","Accounts receivable","Inventory","PP&E, net","Goodwill & intangibles","· Liabilities","Accrued / payables","Deferred revenue","Debt","Deferred tax liability","· Equity","Retained earnings","APIC"];
+const FL_ASSET=["Cash","Accounts receivable","Inventory","PP&E, net","Goodwill & intangibles"];
+const FL_LIAB=["Accrued / payables","Deferred revenue","Debt","Deferred tax liability"];
+const FL_EQ=["Retained earnings","APIC"];
+const FLOWS=[
+{name:"Depreciation +$10",steps:[
+ {f:0,n:"Depreciation rises $10. It's a real expense on the income statement — pre-tax income falls $10. Note that no cash has moved yet.",is:{"D&A":10,"Pre-tax income":-10}},
+ {f:0,n:"The tax bill is 25% of pre-tax income, so taxes fall $2.50. Net income drops $7.50 — the after-tax cost of the expense.",is:{"Taxes (25%)":-2.5,"Net income":-7.5}},
+ {f:1,n:"The cash flow statement starts at net income (−$7.50)… then adds the $10 straight back, because the cash never left. Net effect: operations GENERATED $2.50 — the tax shield.",cf:{"Net income":-7.5,"Non-cash add-backs":10,"Cash from ops":2.5,"Net Δ cash":2.5}},
+ {f:2,n:"Balance sheet, asset side: cash UP $2.50, PP&E down $10 → total assets down $7.50.",bs:{"Cash":2.5,"PP&E, net":-10}},
+ {f:2,n:"Equity absorbs net income: retained earnings −$7.50. Assets −7.50 = liabilities 0 + equity −7.50. Balanced — and cash went UP on an expense. The reason, said unprompted: the tax shield.",bs:{"Retained earnings":-7.5}}]},
+{name:"Deferred revenue $100",steps:[
+ {f:1,n:"A customer prepays $100 for a one-year subscription. Revenue? NONE — nothing has been delivered. The first statement touched is cash flow: deferred revenue rising is a working-capital source of $100.",cf:{"Working capital Δ":100,"Cash from ops":100,"Net Δ cash":100}},
+ {f:2,n:"Balance sheet: cash +$100, matched by a deferred-revenue LIABILITY — the obligation to deliver. Balanced, and the P&L never moved.",bs:{"Cash":100,"Deferred revenue":100}},
+ {f:0,n:"The year passes; the service is delivered. Revenue +$100 is finally recognized (ignoring delivery costs). Taxes +$25 → net income +$75.",is:{"Revenue":100,"Pre-tax income":100,"Taxes (25%)":25,"Net income":75}},
+ {f:1,n:"Cash flow now: net income +$75, but deferred revenue unwinds −$100 — that cash arrived LAST step and can't be counted twice. Only new cash out: the $25 of taxes.",cf:{"Net income":75,"Working capital Δ":-100,"Cash from ops":-25,"Net Δ cash":-25}},
+ {f:2,n:"Balance sheet cumulatively: deferred revenue gone, cash +$75 net, retained earnings +$75. Balanced. This is SaaS in miniature — cash leads revenue, which is why billings and CFO outrun earnings.",bs:{"Deferred revenue":-100,"Cash":-25,"Retained earnings":75}}]},
+{name:"Credit sale $100",steps:[
+ {f:0,n:"A $100 sale entirely on credit (ignore COGS). Revenue +$100 → taxes +$25 → net income +$75. The income statement doesn't care that no cash arrived.",is:{"Revenue":100,"Pre-tax income":100,"Taxes (25%)":25,"Net income":75}},
+ {f:1,n:"Cash flow: start at +$75, then subtract the $100 now sitting in receivables — a use of cash. CFO lands at −$25: you PAID cash taxes on money you haven't collected.",cf:{"Net income":75,"Working capital Δ":-100,"Cash from ops":-25,"Net Δ cash":-25}},
+ {f:2,n:"Balance sheet: AR +$100, cash −$25 → assets +$75; retained earnings +$75. Balanced. Profitable and cash-negative in a single transaction — earnings quality in miniature.",bs:{"Accounts receivable":100,"Cash":-25,"Retained earnings":75}}]},
+{name:"PIK interest $20",steps:[
+ {f:0,n:"$20 of PIK (paid-in-kind) interest accrues. It's real interest expense: pre-tax −$20, taxes −$5, net income −$15.",is:{"Interest expense":20,"Pre-tax income":-20,"Taxes (25%)":-5,"Net income":-15}},
+ {f:1,n:"But no cash was paid — the interest is added to the loan instead. Add back $20 as non-cash → CFO +$5. The tax shield again.",cf:{"Net income":-15,"Non-cash add-backs":20,"Cash from ops":5,"Net Δ cash":5}},
+ {f:2,n:"Balance sheet: DEBT GROWS $20 — the lender's claim compounds. Cash +$5, retained earnings −$15. Assets +5 = liabilities +20 + equity −15. Earnings hit today, cash preserved, bigger claim at maturity — say all three.",bs:{"Debt":20,"Cash":5,"Retained earnings":-15}}]},
+{name:"Goodwill impairment $100",steps:[
+ {f:0,n:"Goodwill is impaired $100 — and here's the trap: it's usually NOT tax-deductible. Pre-tax income −$100, taxes move $0, net income −$100. Full hit, no shield.",is:{"Gains / impairments":-100,"Pre-tax income":-100,"Net income":-100}},
+ {f:1,n:"Entirely non-cash: the $100 is added straight back. CFO nets to exactly ZERO. Cash doesn't move a cent.",cf:{"Net income":-100,"Non-cash add-backs":100}},
+ {f:2,n:"Balance sheet: goodwill −$100, retained earnings −$100. Balanced. Zero cash impact — just a public, audited confession that the acquirer overpaid.",bs:{"Goodwill & intangibles":-100,"Retained earnings":-100}}]},
+{name:"Sell asset: book $100 for $140",steps:[
+ {f:0,n:"Equipment with book value $100 sells for $140 cash. Only the $40 GAIN touches the income statement: pre-tax +$40, taxes +$10, net income +$30.",is:{"Gains / impairments":40,"Pre-tax income":40,"Taxes (25%)":10,"Net income":30}},
+ {f:1,n:"Cash flow — the part everyone fumbles: start at +$30, then SUBTRACT the $40 gain from operations. It's non-operating, and the cash is about to be counted in investing.",cf:{"Net income":30,"Non-cash add-backs":-40,"Cash from ops":-10}},
+ {f:1,n:"Investing shows the FULL $140 of proceeds. Net change in cash: −10 + 140 = +$130 — that's $140 in, minus $10 of cash taxes on the gain.",cf:{"Investing":140,"Net Δ cash":130}},
+ {f:2,n:"Balance sheet: PP&E −$100, cash +$130 → assets +$30; retained earnings +$30. Balanced. The #1 miss on this question: leaving the gain in CFO and double-counting it.",bs:{"PP&E, net":-100,"Cash":130,"Retained earnings":30}}]},
+{name:"Accelerated tax depreciation ($40 book / $80 tax)",steps:[
+ {f:0,n:"BOOK depreciation is $40 — that's all the income statement sees: pre-tax −$40, book taxes −$10, net income −$30. The $80 on the tax return is invisible here.",is:{"D&A":40,"Pre-tax income":-40,"Taxes (25%)":-10,"Net income":-30}},
+ {f:1,n:"Cash taxes actually fell $80 × 25% = $20, but the book provision only fell $10. The $10 you didn't pay YET becomes a deferred tax liability. CFS: add back $40 of D&A + $10 of DTL growth → CFO +$20.",cf:{"Net income":-30,"Non-cash add-backs":50,"Cash from ops":20,"Net Δ cash":20}},
+ {f:2,n:"Balance sheet: PP&E −$40, cash +$20, DTL +$10, retained earnings −$30. Assets −20 = liabilities +10 + equity −30. When tax depreciation runs out this UNWINDS — cash taxes then exceed book. Timing difference, not forgiveness.",bs:{"PP&E, net":-40,"Cash":20,"Deferred tax liability":10,"Retained earnings":-30}}]},
+{name:"Buy equipment $100 → year 1",steps:[
+ {f:1,n:"Buy equipment for $100 cash. Income statement: NOTHING — capex is not an expense. First statement touched is cash flow: investing −$100.",cf:{"Investing":-100,"Net Δ cash":-100}},
+ {f:2,n:"Balance sheet: cash −$100, PP&E +$100. One asset swapped for another; no liability, no equity impact. Balanced.",bs:{"Cash":-100,"PP&E, net":100}},
+ {f:0,n:"Year 1: depreciation begins — $20 on a 5-year straight line. Pre-tax −$20, taxes −$5, net income −$15.",is:{"D&A":20,"Pre-tax income":-20,"Taxes (25%)":-5,"Net income":-15}},
+ {f:1,n:"Cash flow for year 1: −$15 net income, add back the $20 → CFO +$5. Cumulative net cash across both events: −$95.",cf:{"Net income":-15,"Non-cash add-backs":20,"Cash from ops":5,"Net Δ cash":5}},
+ {f:2,n:"Balance sheet after year 1: PP&E net +$80, cash −$95 cumulative, retained earnings −$15. Balanced. The purchase leaks into the P&L over five years — that's the entire point of capitalizing.",bs:{"PP&E, net":-20,"Cash":5,"Retained earnings":-15}}]},
+{name:"Inventory write-down $100",steps:[
+ {f:0,n:"$100 of inventory is written down — deductible, unlike goodwill. Pre-tax −$100, taxes −$25, net income −$75.",is:{"Gains / impairments":-100,"Pre-tax income":-100,"Taxes (25%)":-25,"Net income":-75}},
+ {f:1,n:"Non-cash: add the $100 back → CFO +$25. Mechanically identical to depreciation — a non-cash expense with a real tax shield.",cf:{"Net income":-75,"Non-cash add-backs":100,"Cash from ops":25,"Net Δ cash":25}},
+ {f:2,n:"Inventory −$100, cash +$25, retained earnings −$75. Balanced. Same arithmetic as depreciation, very different SIGNAL: demand collapsed, product failed, or purchasing overshot. Say what it means, not just what it does.",bs:{"Inventory":-100,"Cash":25,"Retained earnings":-75}}]},
+{name:"Stock-based comp $40",steps:[
+ {f:0,n:"$40 of stock comp is expensed: pre-tax −$40, taxes −$10, net income −$30.",is:{"COGS / Opex":40,"Pre-tax income":-40,"Taxes (25%)":-10,"Net income":-30}},
+ {f:1,n:"No cash was paid — employees were paid in equity. Add back $40 → CFO +$10.",cf:{"Net income":-30,"Non-cash add-backs":40,"Cash from ops":10,"Net Δ cash":10}},
+ {f:2,n:"Balance sheet: cash +$10; retained earnings −$30 but APIC +$40 → equity NET +$10. Balanced. Non-cash but NOT costless — the real cost is dilution, and it lives in the share count, not the P&L.",bs:{"Cash":10,"Retained earnings":-30,"APIC":40}}]},
+];
+let FLW={s:0,i:0};
+function renderFlow(){
+ $("flow").innerHTML=`<div class="card">
+ <h2>Three-Statement Flow <span class="pill p-acct">playground</span></h2>
+ <div class="prog">Pick a transaction, then scrub through it like a video — each step lights up the lines it touches. All values are CHANGES vs. before. Tax 25%. Say each step aloud BEFORE advancing.</div>
+ <div class="seg" style="margin-bottom:2px">${FLOWS.map((f,i)=>`<button id="flwB${i}" onclick="FLW={s:${i},i:0};updFlow()">${f.name}</button>`).join("")}</div>
+ <div class="narr" id="flwN"></div>
+ <div class="btnrow" style="align-items:center">
+  <button class="ghost" onclick="flwPrev()">← Back</button>
+  <button class="act" id="flwNext" onclick="flwNext()">Next step →</button>
+  <span class="prog" id="flwP" style="margin:0"></span>
+ </div>
+ <div class="grid g3" id="flwS"></div>
+ <div class="kbd"><b>Space</b> advances a step</div>
+ </div>`;
+ updFlow(); KB={space:flwNext};
+}
+function flwNext(){if(FLW.i<FLOWS[FLW.s].steps.length){FLW.i++;updFlow()}}
+function flwPrev(){if(FLW.i>0){FLW.i--;updFlow()}}
+function updFlow(){
+ const f=FLOWS[FLW.s];
+ FLOWS.forEach((_,i)=>{const b=$("flwB"+i); if(b)b.className=i===FLW.s?"on":""});
+ const st={is:{},cf:{},bs:{}}, hl={is:{},cf:{},bs:{}}; let foc=-1;
+ for(let k=0;k<FLW.i;k++){const sp=f.steps[k];
+  ["is","cf","bs"].forEach(t=>{if(sp[t])Object.entries(sp[t]).forEach(([l,v])=>{st[t][l]=Math.round(((st[t][l]||0)+v)*100)/100; if(k===FLW.i-1)hl[t][l]=1})});
+  if(k===FLW.i-1)foc=sp.f;}
+ $("flwN").textContent=FLW.i===0?`“${f.name}” — press Next to begin. The app is the answer key; your mouth is the drill.`:f.steps[FLW.i-1].n;
+ $("flwP").textContent=`step ${FLW.i} / ${f.steps.length}`;
+ $("flwNext").disabled=FLW.i>=f.steps.length;
+ const val=v=>v===undefined||v===0?`<span style="color:#3E4050">—</span>`:`<b style="color:${v>0?"var(--grn)":"var(--red)"}">${v>0?"+":"−"}${fmt(Math.abs(v))}</b>`;
+ const isTot=(t,l)=>(t==="is"&&(l==="Pre-tax income"||l==="Net income"))||(t==="cf"&&(l==="Cash from ops"||l==="Net Δ cash"));
+ const tbl=(title,lines,t,idx)=>`<div class="stmt" style="${foc===idx?'border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)':''}"><h4>${title}</h4>${lines.map(l=>l[0]==="·"?`<div style="font-size:10px;color:var(--acc);margin:5px 0 1px;text-transform:uppercase;letter-spacing:.05em">${l.slice(2)}</div>`:`<div class="srow ${hl[t][l]?'hl':''} ${isTot(t,l)?'tot':''}"><span>${l}</span>${val(st[t][l])}</div>`).join("")}${idx===2?flwCheck(st.bs):""}</div>`;
+ $("flwS").innerHTML=tbl("Income statement",FL_IS,"is",0)+tbl("Cash flow statement",FL_CF,"cf",1)+tbl("Balance sheet (Δ)",FL_BS,"bs",2);
+}
+function flwCheck(bs){
+ const sum=ls=>Math.round(ls.reduce((a,l)=>a+(bs[l]||0),0)*100)/100;
+ const A=sum(FL_ASSET),L=sum(FL_LIAB),E=sum(FL_EQ);
+ const ok=Math.abs(A-L-E)<0.01;
+ return `<div style="margin-top:7px"><span class="bcheck" style="background:${ok?'rgba(87,201,131,.15)':'rgba(232,179,60,.15)'};color:${ok?'var(--grn)':'var(--yel)'}">${ok?`✓ balances — ΔA ${fmt(A)} = ΔL ${fmt(L)} + ΔE ${fmt(E)}`:`open — ΔA ${fmt(A)} vs ΔL+ΔE ${fmt(L+E)}`}</span></div>`;
+}
+
+/* ============ DCF ANATOMY ============ */
+let DCF={mode:"g"};
+function dcfCalc(Y,g,mgn,cx,w,mode,tg,X){
+ let rev=1000; const rows=[];
+ for(let t=1;t<=Y;t++){const prev=rev; rev=rev*(1+g); const ebit=mgn*rev, da=0.05*rev;
+  const fcf=0.75*ebit+da-cx*rev-0.10*(rev-prev); rows.push({t,fcf,pv:fcf/Math.pow(1+w,t)});}
+ const last=rows[rows.length-1], ebitdaN=(mgn+0.05)*rev;
+ let tv=null;
+ if(mode==="g"){if(w-tg>0.0025)tv=last.fcf*(1+tg)/(w-tg)} else tv=X*ebitdaN;
+ if(tv===null)return null;
+ const pvtv=tv/Math.pow(1+w,Y), pvf=rows.reduce((a,r)=>a+r.pv,0);
+ return {rows,tv,pvtv,pvf,ev:pvf+pvtv,ebitdaN,fcfN:last.fcf};
+}
+function renderDCF(){
+ $("dcf").innerHTML=`<div class="card">
+ <h2>DCF Anatomy <span class="pill p-val">playground</span></h2>
+ <div class="prog">Base: <b>$1,000M revenue</b>. FCF = EBIT×(1−25%) + D&A (5% of rev) − capex − ΔNWC (10% of new revenue). Watch where the value actually lives.</div>
+ <div class="pg">
+  <div><div class="panel">
+   ${sld("dcfY","Forecast years",5,10,1,5,"updDCF")}
+   ${sld("dcfG","Revenue growth",0,15,0.5,8,"updDCF")}
+   ${sld("dcfM","EBIT margin",5,35,1,20,"updDCF")}
+   ${sld("dcfCx","Capex (% of revenue)",2,12,0.5,5,"updDCF")}
+   ${sld("dcfW","WACC",6,14,0.25,9,"updDCF")}
+   <div class="seg"><button id="dcfMG" onclick="DCF.mode='g';updDCF()">Gordon growth</button><button id="dcfMX" onclick="DCF.mode='x';updDCF()">Exit multiple</button></div>
+   <div id="dcfTgW">${sld("dcfTg","Terminal growth",0,4.5,0.25,2.5,"updDCF")}</div>
+   <div id="dcfXW">${sld("dcfX","Exit multiple (× EBITDA)",6,16,0.5,10,"updDCF")}</div>
+  </div>${chalHTML("dcf")}</div>
+  <div>
+   <div class="panel"><div class="grid g3">
+    <div class="stat"><div class="v" id="dcfEV">—</div><div class="l">enterprise value</div></div>
+    <div class="stat"><div class="v" id="dcfTV">—</div><div class="l">terminal share of EV</div></div>
+    <div class="stat"><div class="v" id="dcfImp">—</div><div class="l" id="dcfImpL">implied exit multiple</div></div>
+   </div></div>
+   <div class="panel"><h3>Present value by year — the anatomy</h3><div class="wfall" id="dcfBars"></div></div>
+   <div class="panel"><h3 id="dcfHMt">Sensitivity</h3><div id="dcfHM"></div></div>
+   <div id="dcfCO"></div>
+  </div>
+ </div></div>`;
+ updDCF(); KB={};
+}
+function updDCF(){
+ const Y=sv("dcfY"),g=sv("dcfG")/100,mgn=sv("dcfM")/100,cx=sv("dcfCx")/100,w=sv("dcfW")/100,tg=sv("dcfTg")/100,X=sv("dcfX");
+ const gm=DCF.mode==="g";
+ $("dcfMG").className=gm?"on":""; $("dcfMX").className=gm?"":"on";
+ $("dcfTgW").style.display=gm?"":"none"; $("dcfXW").style.display=gm?"none":"";
+ setv("dcfY",Y+" yrs"); setv("dcfG",f1(g*100)+"%"); setv("dcfM",Math.round(mgn*100)+"%"); setv("dcfCx",f1(cx*100)+"%"); setv("dcfW",f1(w*100)+"%"); setv("dcfTg",f1(tg*100)+"%"); setv("dcfX",X+"x");
+ const r=dcfCalc(Y,g,mgn,cx,w,DCF.mode,tg,X);
+ if(!r){$("dcfEV").textContent="∞"; $("dcfTV").textContent="—"; $("dcfImp").textContent="—"; $("dcfBars").innerHTML=""; $("dcfHM").innerHTML="";
+  $("dcfCO").innerHTML=co("r","<b>WACC ≤ terminal growth.</b> The perpetuity divides by (WACC − g), which just hit zero or went negative — the formula says the company is worth infinity. Infinity is not a valuation; lower g or raise WACC."); return;}
+ const tvp=r.pvtv/r.ev*100;
+ $("dcfEV").textContent="$"+fmt(Math.round(r.ev))+"M";
+ const tvEl=$("dcfTV"); tvEl.textContent=Math.round(tvp)+"%"; tvEl.style.color=tvp>80?"var(--red)":tvp>65?"var(--yel)":"var(--grn)";
+ if(gm){$("dcfImpL").textContent="implied exit multiple"; $("dcfImp").textContent=f1(r.tv/r.ebitdaN)+"x";}
+ else{$("dcfImpL").textContent="implied terminal growth"; const ig=(w*r.tv-r.fcfN)/(r.tv+r.fcfN); $("dcfImp").textContent=f1(ig*100)+"%";}
+ const maxPV=Math.max(r.pvtv,...r.rows.map(x=>x.pv),1);
+ $("dcfBars").innerHTML=r.rows.map(x=>`<div class="wcol"><div class="wstack"><div class="wval">${fmt(Math.round(x.pv))}</div><div class="wblk" style="height:${Math.max(2,x.pv/maxPV*150)}px;background:#89A9CF"></div></div><div class="wlab">Y${x.t}</div></div>`).join("")
+  +`<div class="wcol"><div class="wstack"><div class="wval">${fmt(Math.round(r.pvtv))}</div><div class="wblk" style="height:${Math.max(2,r.pvtv/maxPV*150)}px;background:${tvp>80?"var(--red)":"#D4A94F"}"></div></div><div class="wlab">Terminal<br>(${Math.round(tvp)}% of EV)</div></div>`;
+ /* heatmap */
+ const ws=[-3,-2,-1,0,1,2,3].map(i=>w+i*0.005);
+ const vAxis=gm?[-3,-2,-1,0,1,2,3].map(i=>Math.max(0,tg+i*0.005)):[-3,-2,-1,0,1,2,3].map(i=>Math.max(2,X+i));
+ const evs=[];
+ vAxis.forEach(v=>ws.forEach(wq=>{const rr=dcfCalc(Y,g,mgn,cx,wq,DCF.mode,gm?v:tg,gm?X:v); evs.push(rr?rr.ev:null)}));
+ const nn=evs.filter(x=>x!=null), vmin=Math.min(...nn), vmax=Math.max(...nn);
+ let hm=`<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:3px;font-size:9.5px"><div></div>`+ws.map(wq=>`<div style="text-align:center;color:var(--dim)">${f1(wq*100)}%</div>`).join("");
+ vAxis.forEach((v,ri)=>{hm+=`<div style="color:var(--dim);display:flex;align-items:center">${gm?f1(v*100)+"%":v+"x"}</div>`;
+  ws.forEach((wq,ci)=>{const ev=evs[ri*7+ci];
+   if(ev==null){hm+=`<div style="background:#15161C;border-radius:4px;text-align:center;color:var(--red);padding:5px 0;font-weight:700">n/m</div>`;return}
+   const t=(ev-vmin)/((vmax-vmin)||1);
+   hm+=`<div style="background:hsl(${Math.round(8+t*130)},48%,54%);border-radius:4px;text-align:center;color:#101014;font-weight:700;padding:5px 0;${ri===3&&ci===3?'outline:2px solid #EDEBE4':''}">${(ev/1000).toFixed(1)}</div>`});});
+ $("dcfHM").innerHTML=hm+"</div>";
+ $("dcfHMt").textContent="Sensitivity — EV in $B · WACC across, "+(gm?"terminal growth":"exit multiple")+" down";
+ /* callouts */
+ const cos=[];
+ if(gm&&w-tg<0.02) cos.push(co("r",`<b>WACC − g = ${f1((w-tg)*100)}pts.</b> The terminal value divides by this spread — down here, a 0.5pt nudge in either assumption swings the whole valuation violently. This is where interviewers poke first.`));
+ if(gm&&tg>0.035) cos.push(co("w",`<b>${f1(tg*100)}% growth, forever?</b> Terminal growth above long-run nominal GDP (~2-3%) means this company eventually IS the economy. The interviewer's smirk is priced accordingly.`));
+ if(tvp>80) cos.push(co("r",`<b>${Math.round(tvp)}% of the value sits beyond year ${Y}.</b> Your explicit forecast is decoration — you've built an exit multiple with extra steps. Extend the forecast toward steady state, or present it honestly as terminal-driven.`));
+ if(tvp<=65) cos.push(co("g",`<b>Terminal is ${Math.round(tvp)}% of EV</b> — the explicit years are doing real work. A defensible DCF usually lives around here (TV typically 60-80% on a 5-year model).`));
+ if(cx<0.05&&g>0.08) cos.push(co("w",`<b>Capex (${f1(cx*100)}%) is below D&A (5%) while growing ${f1(g*100)}%.</b> You're claiming the asset base shrinks while output compounds — free growth. Interviewers call that a perpetual-motion machine.`));
+ const up=dcfCalc(Y,g,mgn,cx,w+0.01,DCF.mode,tg,X);
+ if(up) cos.push(co("i",`<b>Rate sensitivity:</b> +1pt of WACC cuts EV by ${f1((1-up.ev/r.ev)*100)}% (to $${fmt(Math.round(up.ev))}M) — and the terminal bar takes most of the hit, since it sits furthest out. That's the whole “rates up, growth stocks down” mechanism in one slider.`));
+ $("dcfCO").innerHTML=cos.slice(0,4).join("");
+ if(tvp<=65) chalHit("dcf1");
+ if(tvp>=85) chalHit("dcf2");
+ if(gm&&r.tv/r.ebitdaN>=9.5&&r.tv/r.ebitdaN<=10.5) chalHit("dcf3");
+}
+
+/* ============ EXCHANGE-RATIO SEE-SAW ============ */
+function renderSaw(){
+ $("saw").innerHTML=`<div class="card">
+ <h2>Exchange-Ratio See-Saw <span class="pill p-ma">playground</span></h2>
+ <div class="prog">Stock-for-stock merger. <b>Alpha Corp</b> (acquirer) is fixed: $600M NI · 100M shares · $90/sh · 15.0x. You shape <b>Bravo Co</b> (80M shares) and set the ratio — the beam shows who's getting robbed.</div>
+ <div class="pg">
+  <div><div class="panel">
+   ${sld("sawNI","Bravo net income ($M)",200,600,10,400,"updSaw")}
+   ${sld("sawPE","Bravo P/E (market)",8,25,0.5,12,"updSaw")}
+   ${sld("sawER","Exchange ratio (Alpha sh per Bravo sh)",0.4,2.5,0.01,0.7,"updSaw")}
+  </div>${chalHTML("saw")}</div>
+  <div>
+   <div class="panel"><svg id="sawSVG" viewBox="0 0 420 192" style="width:100%;display:block"></svg>
+    <div id="sawChips" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div></div>
+   <div class="panel"><h3>Bravo's share of everything</h3><div id="sawBars"></div></div>
+   <div id="sawCO"></div>
+  </div>
+ </div></div>`;
+ updSaw(); KB={};
+}
+function updSaw(){
+ const NIb=sv("sawNI"), PEb=sv("sawPE"), er=sv("sawER");
+ const NIa=600, Sa=100, Pa=90, MCa=9000, Sb=80;
+ const MCb=NIb*PEb, Pb=MCb/Sb;
+ const newSh=Sb*er, own=newSh/(Sa+newSh)*100;
+ const cNI=NIb/(NIa+NIb)*100, cMC=MCb/(MCa+MCb)*100;
+ const prem=(er*Pa/Pb-1)*100;
+ const fairER=(Sa*(cNI/100)/(1-cNI/100))/Sb, zeroER=Pb/Pa;
+ setv("sawNI","$"+NIb+"M"); setv("sawPE",PEb+"x · $"+fmt(Math.round(Pb*100)/100)+"/sh"); setv("sawER",er.toFixed(2)+"x");
+ const diff=own-cNI, ang=Math.max(-13,Math.min(13,diff*1.6));
+ $("sawSVG").innerHTML=`
+ <line x1="20" y1="170" x2="400" y2="170" stroke="#2A2B36" stroke-width="2"/>
+ <polygon points="210,124 188,170 232,170" fill="#1D1E26" stroke="#4A4C60"/>
+ <g transform="rotate(${f1(ang)} 210 120)">
+  <rect x="35" y="116" width="350" height="7" rx="3.5" fill="#8F94A6"/>
+  <g text-anchor="middle">
+   <rect x="38" y="64" width="122" height="48" rx="8" fill="rgba(137,169,207,.15)" stroke="#89A9CF"/>
+   <text x="99" y="85" fill="#EDEBE4" font-size="14" font-weight="700">${f1(cNI)}%</text>
+   <text x="99" y="101" fill="#8F94A6" font-size="9.5">of combined net income</text>
+   <rect x="260" y="64" width="122" height="48" rx="8" fill="rgba(212,169,79,.15)" stroke="#D4A94F"/>
+   <text x="321" y="85" fill="#EDEBE4" font-size="14" font-weight="700">${f1(own)}%</text>
+   <text x="321" y="101" fill="#8F94A6" font-size="9.5">pro forma ownership</text>
+  </g>
+ </g>
+ <text x="210" y="188" text-anchor="middle" fill="#8F94A6" font-size="10.5">${Math.abs(diff)<1?"balanced — Bravo owns what it brings":diff>0?"tilting Bravo's way — they own more than they bring":"tilting Alpha's way — Bravo brings more than it gets"}</text>`;
+ const chip=(l,v,cc)=>`<span class="pill" style="background:rgba(137,169,207,.12);color:${cc||"var(--txt)"};font-size:12px;padding:4px 10px">${l}: <b>${v}</b></span>`;
+ $("sawChips").innerHTML=chip("Implied offer","$"+fmt(Math.round(er*Pa*100)/100)+"/sh")+chip("Premium to Bravo",pc(prem),prem>0?"var(--gold)":"var(--red)")+chip("Fair-on-earnings ratio",fairER.toFixed(2)+"x")+chip("Zero-premium ratio",zeroER.toFixed(2)+"x");
+ const hb=(l,pctB)=>`<div style="font-size:11.5px;color:var(--dim);margin:7px 0 3px">${l}</div><div class="hbar" style="height:20px"><div style="width:${100-pctB}%;background:#89A9CF">${100-pctB>16?"Alpha "+f1(100-pctB)+"%":""}</div><div style="width:${pctB}%;background:#D4A94F">${pctB>16?"Bravo "+f1(pctB)+"%":""}</div></div>`;
+ $("sawBars").innerHTML=hb("Net income contribution",cNI)+hb("Market-cap contribution (pre-deal)",cMC)+hb("Pro forma ownership at "+er.toFixed(2)+"x",own);
+ const cos=[];
+ if(Math.abs(diff)<1) cos.push(co("g",`<b>Balanced beam:</b> Bravo owns almost exactly what it contributes in earnings — the line contribution analysis draws for an MOE. But note the implied premium at this ratio: <b>${pc(prem)}</b>. When P/Es differ (15.0x vs ${PEb}x), “fair on earnings” and “fair on market value” are different ratios — that gap is the negotiation.`));
+ else if(diff>0) cos.push(co("w",`<b>Value flowing to Bravo:</b> they bring ${f1(cNI)}% of the earnings but get ${f1(own)}% of the company — Alpha is conceding a ${pc(prem)} premium. Alpha's board needs a story worth that gap: Bravo's growth, synergies only Bravo enables, or a defensive must-do.`));
+ else cos.push(co("r",`<b>Bravo is getting robbed:</b> ${f1(cNI)}% of the earnings for ${f1(own)}% of the company${prem<0?" — at a NEGATIVE premium":""}. Bravo's board should push toward ${fairER.toFixed(2)}x, or demand the case for Alpha's superior growth and multiple. This is exactly the “55% of EBITDA, 48% ownership” board conversation.`));
+ cos.push(co("i",`<b>The negotiation in one line:</b> zero-premium ratio ${zeroER.toFixed(2)}x (relative market caps) vs fair-on-earnings ratio ${fairER.toFixed(2)}x (relative net income). Different P/Es make those two “fairs” disagree — and the space between them is where bankers earn fees.`));
+ $("sawCO").innerHTML=cos.join("");
+ if(Math.abs(diff)<=0.7) chalHit("saw1");
+ if(prem>=25) chalHit("saw2");
+}
+</script>
+<script>
+"use strict";
+/* ============ ID SPACE ============ */
+const CHAIN_IDS=[]; CHAINS.forEach((tr,ti)=>tr.nodes.forEach((n,ni)=>CHAIN_IDS.push(`c${ti}_${ni}`)));
+const ALL_IDS=FLASH.map((_,i)=>"f"+i).concat(CHAIN_IDS);
+function itemContent(id){
+  if(id[0]==="f"){const f=FLASH[+id.slice(1)];return{tag:f.t,ctx:"Flash",q:f.q,a:`<div class=step>${f.a}</div>`}}
+  const m=id.match(/^c(\d+)_(\d+)$/);const tr=CHAINS[+m[1]],n=tr.nodes[+m[2]];
+  return{tag:tr.t,ctx:"Chain · "+tr.title,q:n.q,a:`<div class=step>${n.a}</div>`}
+}
+const PILL={ma:'<span class="pill p-ma">M&A</span>',val:'<span class="pill p-val">Valuation</span>',acct:'<span class="pill p-acct">Accounting</span>'};
+
+/* ============ FLASH ============ */
+let FL={deck:[],i:0,topic:"all"};
+function buildFlashDeck(){
+  let ids=FLASH.map((_,i)=>"f"+i);
+  if(FL.topic!=="all")ids=ids.filter(id=>FLASH[+id.slice(1)].t===FL.topic);
+  const t=today();
+  const due=ids.filter(id=>{const it=S.items[id];return it&&it.due&&it.due<=t});
+  const unseen=ids.filter(id=>!S.items[id]);
+  const rest=ids.filter(id=>!due.includes(id)&&!unseen.includes(id)).sort((a,b)=>(S.items[a].b||0)-(S.items[b].b||0));
+  const sh=a=>a.sort(()=>Math.random()-.5);
+  FL.deck=sh(due).concat(sh(unseen),rest); FL.i=0;
+}
+function renderFlash(rebuild){
+  if(rebuild!==false){buildFlashDeck()}
+  if(!FL.deck.length){$("flash").innerHTML=`<div class="card"><h2>Flash Rounds</h2><p>No cards in this filter.</p></div>`;return}
+  const id=FL.deck[FL.i%FL.deck.length]; const c=itemContent(id); FL.cur=id;
+  $("flash").innerHTML=`<div class="card">
+  <h2>Flash Rounds <span class="pill p-val">bank · SRS</span></h2>
+  <div class="btnrow">
+    ${["all","ma","val","acct"].map(tp=>`<button class="ghost" style="${FL.topic===tp?'border-color:var(--acc);color:var(--acc)':''}" onclick="FL.topic='${tp}';renderFlash()">${tp==="all"?"All":tp==="ma"?"M&A":tp==="val"?"Valuation":"Accounting"}</button>`).join("")}
+  </div>
+  <div class="prog">Card ${FL.i%FL.deck.length+1} / ${FL.deck.length} — due cards surface first · answer out loud, then grade honestly</div>
+  <div>${PILL[c.tag]}</div>
+  <div class="qbox">${c.q}</div>
+  <div class="btnrow"><button class="act" onclick="flReveal()">Reveal</button></div>
+  <div class="ans" id="flAns">${c.a}</div>
+  <div class="grade" id="flGrade">
+    <button class="ghost gD" onclick="flGrade(1)">1 · Missed it</button>
+    <button class="ghost gN" onclick="flGrade(2)">2 · Shaky</button>
+    <button class="ghost gA" onclick="flGrade(3)">3 · Solid</button>
+  </div>
+  <div class="kbd"><b>Space</b> reveal · <b>1/2/3</b> grade & advance</div></div>`;
+  KB={space:()=>{if(!$("flAns").classList.contains("show"))flReveal()},grade:g=>{if($("flAns").classList.contains("show"))flGrade(g)}};
+}
+function flReveal(){$("flAns").classList.add("show");$("flGrade").classList.add("show")}
+function flGrade(g){gradeItem(FL.cur,g); FL.i++; renderFlash(false);}
+
+/* ============ CHAINS ============ */
+let CH={t:null,i:0};
+function chainProgress(ti){
+  const tr=CHAINS[ti];let seen=0,box=0;
+  tr.nodes.forEach((n,ni)=>{const it=S.items[`c${ti}_${ni}`];if(it){seen++;box+=it.b}});
+  return{seen,total:tr.nodes.length,pct:Math.round(box/(6*tr.nodes.length)*100)}
+}
+function renderChainList(){
+  CH.t=null;
+  $("chains").innerHTML=`<div class="card">
+  <h2>Interviewer Chains <span class="pill p-ma">follow-up trees</span></h2>
+  <div class="prog">Each tree is one interviewer pressing deeper. Answer every node ALOUD before revealing — this is verbal-fluency training, the thing that actually fails in superdays.</div>
+  <div class="treelist">${CHAINS.map((tr,ti)=>{const p=chainProgress(ti);
+    return`<div class="tree" onclick="CH.t=${ti};CH.i=0;renderChainNode()">
+    <div class="t">${PILL[tr.t]} ${tr.title}</div><div class="d">${tr.desc} · ${tr.nodes.length} follow-ups</div>
+    <div class="bar"><i style="width:${p.pct}%"></i></div></div>`}).join("")}
+  </div></div>`;
+  KB={};
+}
+function renderChainNode(){
+  const tr=CHAINS[CH.t];
+  if(CH.i>=tr.nodes.length){
+    $("chains").innerHTML=`<div class="card"><h2>${tr.title} — complete</h2>
+    <p>All ${tr.nodes.length} follow-ups graded. The SRS will resurface the shaky ones.</p>
+    <div class="btnrow"><button class="act" onclick="renderChainList()">Back to trees</button>
+    <button class="ghost" onclick="CH.i=0;renderChainNode()">Run it again</button></div></div>`;
+    KB={space:renderChainList}; return;
+  }
+  const n=tr.nodes[CH.i]; const id=`c${CH.t}_${CH.i}`;
+  $("chains").innerHTML=`<div class="card">
+  <h2>${tr.title}</h2>
+  <div class="prog">Follow-up ${CH.i+1} of ${tr.nodes.length} · <a style="color:var(--dim);cursor:pointer;text-decoration:underline" onclick="renderChainList()">exit tree</a></div>
+  <div class="qbox">“${n.q}”</div>
+  <div class="btnrow"><button class="act" onclick="chReveal()">Reveal model answer</button></div>
+  <div class="ans" id="chAns"><div class=step>${n.a}</div></div>
+  <div class="grade" id="chGrade">
+    <button class="ghost gD" onclick="chGrade(1,'${id}')">1 · Missed it</button>
+    <button class="ghost gN" onclick="chGrade(2,'${id}')">2 · Shaky</button>
+    <button class="ghost gA" onclick="chGrade(3,'${id}')">3 · Solid</button>
+  </div>
+  <div class="kbd"><b>Space</b> reveal · <b>1/2/3</b> grade & next follow-up</div></div>`;
+  KB={space:()=>{if(!$("chAns").classList.contains("show"))chReveal()},grade:g=>{if($("chAns").classList.contains("show"))chGrade(g,id)}};
+}
+function chReveal(){$("chAns").classList.add("show");$("chGrade").classList.add("show")}
+function chGrade(g,id){gradeItem(id,g); CH.i++; renderChainNode();}
+
+/* ============ REVIEW QUEUE ============ */
+let Q={list:[],i:0};
+function renderQueue(){
+  const due=dueIds();
+  const fresh=newIds().sort(()=>Math.random()-.5).slice(0,due.length?0:10);
+  Q.list=due.concat(fresh); Q.i=0;
+  if(!Q.list.length){
+    $("queue").innerHTML=`<div class="card"><h2>Review Queue</h2><p class="ok">Queue clear — nothing due today.</p>
+    <p style="color:var(--dim);margin-top:8px">Keep the reps generative: run the A/D Dojo or the Sprint, or open a chain you haven't maxed.</p></div>`;
+    KB={}; return;
+  }
+  renderQCard();
+}
+function renderQCard(){
+  if(Q.i>=Q.list.length){
+    $("queue").innerHTML=`<div class="card"><h2>Review Queue — done</h2><p class="ok">${Q.list.length} cards cleared. Streak: ${streak()} day${streak()===1?"":"s"}.</p></div>`;
+    renderNav(); KB={}; return;
+  }
+  const id=Q.list[Q.i]; const c=itemContent(id);
+  $("queue").innerHTML=`<div class="card">
+  <h2>Review Queue <span class="pill p-acct">spaced repetition</span></h2>
+  <div class="prog">${Q.i+1} / ${Q.list.length} — ${S.items[id]?"due for review":"new card"} · ${c.ctx}</div>
+  <div>${PILL[c.tag]}</div>
+  <div class="qbox">${c.q}</div>
+  <div class="btnrow"><button class="act" onclick="qReveal()">Reveal</button></div>
+  <div class="ans" id="qAns">${c.a}</div>
+  <div class="grade" id="qGrade">
+    <button class="ghost gD" onclick="qGrade(1)">1 · Missed it</button>
+    <button class="ghost gN" onclick="qGrade(2)">2 · Shaky</button>
+    <button class="ghost gA" onclick="qGrade(3)">3 · Solid</button>
+  </div>
+  <div class="kbd"><b>Space</b> reveal · <b>1/2/3</b> grade & advance</div></div>`;
+  KB={space:()=>{if(!$("qAns").classList.contains("show"))qReveal()},grade:g=>{if($("qAns").classList.contains("show"))qGrade(g)}};
+}
+function qReveal(){$("qAns").classList.add("show");$("qGrade").classList.add("show")}
+function qGrade(g){gradeItem(Q.list[Q.i],g); Q.i++; renderQCard();}
+
+/* ============ DASHBOARD ============ */
+const SKILLS=[["g_ad","A/D direction & magnitude calls"],["g_fix","Fix-the-deal lever calls"],["g_gw","Goodwill creation math"],["g_er","Exchange ratio & ownership"],["g_prem","Premium math"],["g_fin","Financing cost comparison"],["g_be","Breakeven synergies"],["g_ev","EV bridge speed"]];
+function topicMastery(tag){
+  let ids=FLASH.map((f,i)=>[f.t,"f"+i]).filter(x=>x[0]===tag).map(x=>x[1]);
+  CHAINS.forEach((tr,ti)=>{if(tr.t===tag)tr.nodes.forEach((n,ni)=>ids.push(`c${ti}_${ni}`))});
+  if(tag==="acct")ids=ids.concat(CASC.map(c=>c.id));
+  let box=0; ids.forEach(id=>{if(S.items[id])box+=S.items[id].b});
+  return{pct:Math.round(box/(6*ids.length)*100),seen:ids.filter(id=>S.items[id]).length,total:ids.length}
+}
+function renderHome(){
+  const due=dueIds().length; const st=streak(); const repsToday=S.log[today()]||0;
+  const total7=Object.entries(S.log).filter(([d])=>d>=new Date(Date.now()-7*864e5).toISOString().slice(0,10)).reduce((a,[,v])=>a+v,0);
+  const tm={ma:topicMastery("ma"),val:topicMastery("val"),acct:topicMastery("acct")};
+  $("home").innerHTML=`
+  <div class="card"><div class="grid g4">
+    <div class="stat"><div class="v" style="color:var(--gold)">${st}</div><div class="l">day streak</div></div>
+    <div class="stat"><div class="v">${repsToday}</div><div class="l">reps today</div></div>
+    <div class="stat"><div class="v" style="color:${due?'var(--red)':'var(--grn)'}">${due}</div><div class="l">cards due</div></div>
+    <div class="stat"><div class="v">${total7}</div><div class="l">reps · 7 days</div></div>
+  </div></div>
+  <div class="card"><h2>Mastery by pillar</h2>
+    ${[["M&A & deal mechanics","ma","p-ma"],["Valuation & DCF","val","p-val"],["Accounting & the three statements","acct","p-acct"]].map(([n,k,p])=>
+    `<div class="mrow"><span><span class="pill ${p}">${tm[k].pct}%</span>${n}</span><div class="mb"><div class="bar"><i style="width:${tm[k].pct}%"></i></div></div><span style="color:var(--dim);font-size:12px">${tm[k].seen}/${tm[k].total} seen</span></div>`).join("")}
+  <h3>Generative drill accuracy (last 20 attempts)</h3>
+    ${SKILLS.map(([id,n])=>{const a=skillAcc(id);const at=(S.sk[id]||[]).length;
+    return`<div class="mrow"><span>${n}</span><div class="mb"><div class="bar"><i style="width:${a===null?0:Math.round(a*100)}%;background:${a!==null&&a<.6?'var(--red)':'linear-gradient(90deg,var(--acc),var(--grn))'}"></i></div></div><span style="color:var(--dim);font-size:12px">${a===null?"—":Math.round(a*100)+"% · "+at+" reps"}</span></div>`}).join("")}
+  </div>
+  <div class="card"><h2>Playground challenges — where concepts become intuition</h2>
+    ${[["mc","Merger Cockpit"],["ppa","PPA Allocator"],["dcf","DCF Anatomy"],["saw","See-Saw"]].map(([k,n])=>{const done=CHALS[k].filter(c=>pgS()[c[0]]).length;
+    return `<div class="mrow"><span>${n}</span><div class="mb"><div class="bar"><i style="width:${done/CHALS[k].length*100}%"></i></div></div><span style="color:var(--dim);font-size:12px">${done}/${CHALS[k].length}</span><button class="ghost" style="margin-left:10px" onclick="show('${k}')">Open</button></div>`}).join("")}
+    <div class="mrow"><span>3-Statement Flow — scrub every transaction step by step</span><button class="ghost" style="margin-left:10px" onclick="show('flow')">Open</button></div>
+    <div class="tip"><b>How to use them:</b> drag until the callouts stop surprising you. When a playground insight clicks, the matching drill (Dojo, Sprint, Cascade) makes it permanent.</div>
+  </div>
+  <div class="card"><h2>Today's session — ~20 minutes to fluency</h2>
+    <div class="mrow"><span><b>1.</b> Clear the <b>Review Queue</b> (${due} due) — the SRS decides what you're about to forget</span><button class="act" onclick="show('queue')">Start</button></div>
+    <div class="mrow"><span><b>2.</b> 5 reps in the <b>A/D Dojo</b> — direction call from yield-vs-cost, out loud</span><button class="ghost" onclick="show('ad')">Go</button></div>
+    <div class="mrow"><span><b>3.</b> 5 in the <b>M&A Math Sprint</b> — 90-second clock, superday pressure</span><button class="ghost" onclick="show('mm')">Go</button></div>
+    <div class="mrow"><span><b>4.</b> One <b>Chain</b> tree, answered aloud — verbal fluency is the real exam</span><button class="ghost" onclick="show('chains')">Go</button></div>
+    <div class="mrow"><span><b>5.</b> One <b>playground challenge</b> — turn a rule into a reflex</span><button class="ghost" onclick="show('mc')">Go</button></div>
+    <div class="tip"><b>The rule:</b> grade yourself brutally. "Shaky" that you call "Solid" comes back to bite you in a superday, not in this app.</div>
+  </div>`;
+  KB={};
+}
+
+/* ============ NAV / ROUTER ============ */
+const TABS=[["home","Dashboard"],["queue","Review"],["ad","A/D Dojo"],["mm","M&A Sprint"],["cas","Cascade"],["ev","EV Bridge"],["flash","Flash"],["chains","Chains"]];
+const PGTABS=[["mc","Merger Cockpit"],["ppa","PPA Allocator"],["flow","3-Stmt Flow"],["dcf","DCF Anatomy"],["saw","See-Saw"]];
+let CUR="home";
+function renderNav(){
+  const due=dueIds().length;
+  const btn=([id,l])=>`<button class="${CUR===id?'on':''}" onclick="show('${id}')">${l}${id==='queue'&&due?`<span class="b">${due}</span>`:""}</button>`;
+  $("nav").innerHTML=`<div class="navrow">${TABS.map(btn).join("")}</div><div class="navrow"><span class="navtag">playgrounds</span>${PGTABS.map(btn).join("")}</div>`;
+}
+function show(id){
+  CUR=id; clearInterval(MM.timer);
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));
+  $(id).classList.add("on"); renderNav();
+  ({home:renderHome,queue:renderQueue,ad:renderAD,mm:()=>renderMM(true),cas:renderCas,ev:renderEV,flash:()=>renderFlash(),chains:renderChainList,mc:renderMC,ppa:renderPPA,flow:renderFlow,dcf:renderDCF,saw:renderSaw})[id]();
+  window.scrollTo(0,0);
+}
+/* ============ INIT ============ */
+load(); show("home");
+</script>
+</body>
+</html>
